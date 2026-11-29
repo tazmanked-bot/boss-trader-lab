@@ -1,0 +1,63 @@
+{
+  "assignment": "CODEX 041",
+  "issue": 77,
+  "baseline_pr": 76,
+  "baseline_commit": "995f48c90849895330daf94c629d2c2ff65a0186",
+  "baseline_tree": "b60021840be5693b5adf9b2024681f3adaa8f4e0",
+  "scope": "OFFLINE_PROTOCOL_ADAPTER_AND_FRESH_ADMISSION_DESIGN",
+  "focused": {
+    "passed": 53,
+    "seconds": 0.8
+  },
+  "full": [
+    {
+      "python": "3.12.14",
+      "passed": 988,
+      "seconds": 21.872,
+      "sqlite_resource_warnings": 0
+    },
+    {
+      "python": "3.13.5",
+      "passed": 988,
+      "seconds": 19.729,
+      "sqlite_resource_warnings": 10
+    }
+  ],
+  "node_passed_groups": [
+    26,
+    14,
+    8
+  ],
+  "native_executions": 0,
+  "model_loads": 0,
+  "native_accounting": "UNVERIFIED_SYNTHETIC_SOURCE_SHAPES_ONLY",
+  "actual_target_inventory": "UNAVAILABLE_TO_CODEX_OWNER_READ_ONLY_COMMAND_PROVIDED",
+  "staged_dynamic_exports": "UNVERIFIED",
+  "native_transport": "TECHNICALLY_DISABLED_NEW_BEHAVIORS_PROPOSAL_ONLY",
+  "gates": {
+    "native_runtime": "HOLD",
+    "inference": "HOLD",
+    "AEP_Gate_B": "HOLD",
+    "buy_authorization": "NONE"
+  },
+  "source_commit": "0978a6e9022fb9bd6874b86154ee304e81929b9f",
+  "source_tree": "5e472b707005dec79feedd0942c3814fb88b9a6d",
+  "remaining_blockers": [
+    "Exact private stage inventory and dynamic exports",
+    "Reviewed CLI lifetime/listener/client or exact C ABI route",
+    "New namespace and endpoint isolation qualification",
+    "Actual native token/count/stop and resource evidence",
+    "Separate tokenizer and first-response one-shot authorization",
+    "Physical host uncertainty and later numerical/AI-quality validation"
+  ],
+  "file_sha256": {
+    "research/native_protocol_041.py": "addbbf8c6e91c2bae5bd71b28f626b513988c29f32a3335379c3025ee8fe0205",
+    "research/native_adapter_041.py": "07192b539f26677960bbf4bb1b28a3feac93f2e61d353c7eea51a4c56d263a32",
+    "tests/test_native_adapter_041.py": "bd976c97ba1c45e12a42b6f79ab36ba057abbb7388374b6fbd3605b7b2606b9f",
+    "tests/fixtures/native_041/tokenize.json": "09667a30480ac6107e8553cb8ed435715ee1da05b70fa351a65ab885d9b041fe",
+    "tests/fixtures/native_041/completion.sse": "9e05bb00d030af3db7084bcda6fdc4c59ea7e79b2ef4dd1515fd94e09859d5e3",
+    "tests/fixtures/native_041/README.txt": "7b933a72d52a1ce9ca920b245cf6401c58eb941420fe0c703b5250bcf3f0438c",
+    "docs/BOSS-TRADER-NATIVE-ADAPTER-041.md": "96aca91a609720e3b2fae213b64ab46a32554a70351fb929dcdb6ff49613783d",
+    "docs/evidence/native-adapter-041-synthetic.json": "466c9592b2aee6be1ef7189188453a486003a02a3255e56ed3a1fbd1165feee6"
+  }
+}

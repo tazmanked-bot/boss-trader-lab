@@ -1,0 +1,1 @@
+SYNTHETIC ONLY. Arbitrary token IDs and source-shaped counters; not Qwen tokenization, actual model output or target receipts. The final counter includes a synthetic EOS not represented by a text chunk.
