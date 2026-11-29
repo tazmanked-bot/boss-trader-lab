@@ -1,0 +1,55 @@
+{
+  "phase_control_flow": {
+    "scope": "INERT_FIXTURES_AND_INJECTED_CAPTURE_CGROUP_HOST_NOT_TARGET",
+    "namespace_control_flow": "PASS",
+    "smoke_control_flow": "PASS",
+    "native_namespace_executed": false,
+    "compiled_cli_executed": false,
+    "inference_count": 0,
+    "captured_fixture_output": "version: SYNTHETIC NOT NATIVE",
+    "metrics": "INJECTED_NOT_KERNEL_MEASUREMENT",
+    "host_proof": "INJECTED_NOT_AUTHENTIC_WINDOWS_OBSERVATION"
+  },
+  "actual_harmless_process": {
+    "phase": "first-response",
+    "mode": "SYNTHETIC_SUBSTITUTE",
+    "exit_code": 0,
+    "wall_seconds": 0.028504108999186428,
+    "cpu_seconds": null,
+    "memory_peak_bytes": null,
+    "direct_child_reaped": true,
+    "cgroup_empty": null,
+    "stdout_sha256": "abec801212bbf56f4449022053d5edc4f7ca4a1528050e7316034b458da08de4",
+    "stderr_sha256": "d8bcbfa307f670d5532559fc030ee82ff7be48160c1fff837950e0d7528d0a4c",
+    "stdout_bytes": 15,
+    "stderr_bytes": 11,
+    "actual_prompt_tokens": null,
+    "actual_generated_tokens": null,
+    "stop_reason": "UNAVAILABLE_PINNED_CLI_NO_REVIEWED_STRUCTURED_REPORT",
+    "truncated": null,
+    "error": null,
+    "numerical_validation": "NOT_PERFORMED",
+    "trading_authority": "NONE",
+    "gates": {
+      "native_runtime": "HOLD",
+      "inference": "HOLD",
+      "AEP_Gate_B": "HOLD",
+      "buy_authorization": "NONE"
+    },
+    "measurement_complete": false,
+    "scope": "ACTUAL_HARMLESS_PYTHON_PROCESS_NO_CGROUP_OR_MODEL"
+  },
+  "gates": {
+    "native_runtime": "HOLD",
+    "inference": "HOLD",
+    "AEP_Gate_B": "HOLD",
+    "buy_authorization": "NONE"
+  },
+  "cloud_namespace_availability": {
+    "status": "HOLD",
+    "exit_code": 1,
+    "stderr": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted",
+    "intended_child_executed": false,
+    "restrictions_bypassed": false
+  }
+}

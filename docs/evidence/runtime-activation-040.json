@@ -1,0 +1,68 @@
+{
+  "assignment": "CODEX 040",
+  "issue": 75,
+  "baseline": {
+    "pr": 74,
+    "commit": "f8c1139da5034c3cf5cc84a5a8f95f235f082101",
+    "tree": "161eb39b618de62f32a9151007246f0294f5c185"
+  },
+  "scope": "IMPLEMENTATION_AND_OFFLINE_SYNTHETIC_TESTS_ONLY",
+  "owner_target_execution": false,
+  "compiled_runtime_execution": false,
+  "genuine_inference_count": 0,
+  "native_smoke": "HOLD_SEPARATE_OWNER_AUTHORIZATION",
+  "model_phases": "TECHNICALLY_REFUSED_PENDING_PINNED_CLI_MEASUREMENT_ADAPTER",
+  "focused": {
+    "passed": 60,
+    "seconds": 4.829
+  },
+  "full_regression": [
+    {
+      "python": "3.12.14",
+      "passed": 927,
+      "seconds": 21.45,
+      "sqlite_resource_warnings": 0
+    },
+    {
+      "python": "3.13.5",
+      "passed": 927,
+      "seconds": 20.039,
+      "sqlite_resource_warnings": 10
+    }
+  ],
+  "node_passed_groups": [
+    26,
+    14,
+    8
+  ],
+  "shell_syntax": "PASS",
+  "owner_evidence_source": "Issue #75 historical owner observations, not Codex reproduced",
+  "cloud_namespace": "HOLD_OPERATION_NOT_PERMITTED_NO_BYPASS",
+  "gates": {
+    "native_runtime": "HOLD",
+    "inference": "HOLD",
+    "AEP_Gate_B": "HOLD",
+    "buy_authorization": "NONE"
+  },
+  "remaining_gaps": [
+    "Owner review and separate phase approval",
+    "Genuine fresh namespace/cgroup/loader/host/observer results",
+    "Actual prompt/generated token and finish reason adapter",
+    "64-token schema and cold-load budget viability",
+    "Physical hardware and direct native CPU uncertainty",
+    "Numerical and reasoning-quality validation"
+  ],
+  "source_references": [
+    "https://github.com/ggml-org/llama.cpp/blob/0978a6e9022fb9bd6874b86154ee304e81929b9f/common/arg.cpp#L1401",
+    "https://github.com/ggml-org/llama.cpp/blob/0978a6e9022fb9bd6874b86154ee304e81929b9f/tools/cli/cli-context.cpp#L351",
+    "https://github.com/ggml-org/llama.cpp/blob/0978a6e9022fb9bd6874b86154ee304e81929b9f/tools/cli/cli-server.h#L35"
+  ],
+  "file_sha256": {
+    "research/runtime_activation_040.py": "7e9d3a29e1696642ea97d5adba7ad5e92dc9a62839fb79f1ac26a222f0e8a4c2",
+    "research/runtime_worker_040.py": "b380d489db73e92279c60c03378f5e1f7691ff8089e2e45db769bcfaf11a145d",
+    "research/runtime_probe_040.sh": "84aca1fac93d5f4ecd4fd38125695ec322fb86de269f9633cf7c122abd5a3740",
+    "tests/test_runtime_activation_040.py": "d2284754dd293ca45f369e039213ba1a62b286a26fb12ee89ae0dc5bfdc7f2f6",
+    "docs/BOSS-TRADER-RUNTIME-ACTIVATION-040.md": "ba6ef1d4d4da24fd759790d73d656fe1a4d6e51ae20c2f45f9c58c984695b5fa",
+    "docs/evidence/runtime-activation-040-synthetic.json": "0abbedf9cc8bf01838c542ba25bc96517737f34dfc400f89c337e6b8c2f54219"
+  }
+}
