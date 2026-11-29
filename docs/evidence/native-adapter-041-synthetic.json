@@ -1,0 +1,74 @@
+{
+  "counts": "SYNTHETIC_SOURCE_SHAPED_NOT_QWEN_MEASUREMENT",
+  "first_response": {
+    "combined_bytes": 428,
+    "created_at": 1795933031.9429939,
+    "gates": {
+      "AEP_Gate_B": "HOLD",
+      "buy_authorization": "NONE",
+      "inference": "HOLD",
+      "native_runtime": "HOLD"
+    },
+    "mode": "SYNTHETIC_ONLY_NOT_GENUINE_AI",
+    "native_execution_count": 0,
+    "phase": "first-response",
+    "request_sha256": "1180406e60472b0123ee6f0d0b0df1b45e415c47874b91ad963a037fa463c7cc",
+    "scope_sha256": "fa9a70709b8037047978bdb8af6c6d2401baf6ff3cf0d0c3dcc3da067b072954",
+    "value": {
+      "accounting": "SOURCE_COUNTERS_NOT_SSE_CHUNKS_OR_BYTES",
+      "genuine_inference_verified": false,
+      "kind": "UNVERIFIED_SOURCE_COMPLETION",
+      "numerical_validation": "NOT_PERFORMED",
+      "output": {
+        "authority": "NONE",
+        "status": "RESEARCH_ONLY"
+      },
+      "output_sha256": "f8772ecd8dabc9c58305d8ef40360d643ae52e7ce670483df6d7159a63abf011",
+      "reported_generated_tokens": 3,
+      "reported_prompt_tokens": 3,
+      "reported_stop_type": "eos",
+      "reported_truncated": false,
+      "source_body_sha256": "9e05bb00d030af3db7084bcda6fdc4c59ea7e79b2ef4dd1515fd94e09859d5e3",
+      "trading_authority": "NONE",
+      "version": "native-protocol-041-v1"
+    }
+  },
+  "gates": {
+    "AEP_Gate_B": "HOLD",
+    "buy_authorization": "NONE",
+    "inference": "HOLD",
+    "native_runtime": "HOLD"
+  },
+  "model_loaded": false,
+  "native_execution_count": 0,
+  "operation": "OFFLINE_SYNTHETIC_PROTOCOL_PASS",
+  "tokenization": {
+    "combined_bytes": 28,
+    "created_at": 1795933031.9428298,
+    "gates": {
+      "AEP_Gate_B": "HOLD",
+      "buy_authorization": "NONE",
+      "inference": "HOLD",
+      "native_runtime": "HOLD"
+    },
+    "mode": "SYNTHETIC_ONLY_NOT_GENUINE_AI",
+    "native_execution_count": 0,
+    "phase": "tokenization",
+    "request_sha256": "eea589519271bd2d0729fb904a9be508e86692d1fe8574944538e2ce93089549",
+    "scope_sha256": "fa9a70709b8037047978bdb8af6c6d2401baf6ff3cf0d0c3dcc3da067b072954",
+    "value": {
+      "accounting": "COUNT_OF_SOURCE_TOKEN_ID_ARRAY_NOT_TEXT_ESTIMATE",
+      "genuine_inference_verified": false,
+      "kind": "UNVERIFIED_SOURCE_TOKEN_IDS",
+      "reported_prompt_tokens": 3,
+      "request_sha256": "eea589519271bd2d0729fb904a9be508e86692d1fe8574944538e2ce93089549",
+      "response_sha256": "09667a30480ac6107e8553cb8ed435715ee1da05b70fa351a65ab885d9b041fe",
+      "tokens": [
+        100,
+        200,
+        300
+      ],
+      "version": "native-protocol-041-v1"
+    }
+  }
+}
