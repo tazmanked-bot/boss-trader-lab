@@ -1,0 +1,35 @@
+{
+  "analysis": {
+    "disposition": "SUPPORT",
+    "evidence_refs": [
+      "27cfaa41370e852469a1d46373e682e9a87cb66fffe16c8b455edafddac59118"
+    ],
+    "hypothesis": "SYNTHETIC STUB; no AI inference.",
+    "invalidation": "Eligible retest low breached",
+    "missing_information": [],
+    "strongest_objection": "No genuine reasoning was executed.",
+    "version": "analyst-v1"
+  },
+  "fixture_publisher_match": false,
+  "gates": {
+    "AEP_Gate_B": "HOLD",
+    "buy_authorization": "NONE",
+    "inference": "HOLD",
+    "native_runtime": "HOLD"
+  },
+  "inference_count": 0,
+  "model_tokens": null,
+  "native_blueprint_executed": false,
+  "native_qualified": false,
+  "operation": "SYNTHETIC_ONLY_PASS",
+  "output_sha256": "9d675db4da4ec5848f051de38d7a770494d5a9840ddc679b74e68c41d2c07635",
+  "process": {
+    "bytes": 325,
+    "cgroup_empty": "INJECTED_FAKE_GROUP_NOT_KERNEL_MEASUREMENT",
+    "direct_child_reaped": true,
+    "elapsed_seconds": 0.040798948000883684,
+    "error": null,
+    "exit_code": 0
+  },
+  "scope": "CONTROLLED_INERT_FIXTURES_NOT_OWNER_TARGET"
+}

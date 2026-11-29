@@ -1,0 +1,41 @@
+{
+  "assignment": "CODEX 039",
+  "issue": 73,
+  "baseline": "3e57bb7764f8ab9c70fe736e10547f0a189fdd1f",
+  "scope": "OFFLINE_PREPARATION_AND_SYNTHETIC_ONLY",
+  "focused": {
+    "passed": 28,
+    "seconds": 1.024
+  },
+  "regression": [
+    {
+      "python": "3.12.14",
+      "passed": 867,
+      "seconds": 16.672
+    },
+    {
+      "python": "3.13.5",
+      "passed": 867,
+      "seconds": 16.918
+    }
+  ],
+  "native_execution": false,
+  "inference_count": 0,
+  "owner_artifacts_inspected": false,
+  "publisher_reference_independently_located": true,
+  "gaps": [
+    "Fresh owner Build3 result SHA and artifact hashes",
+    "Fresh owner model hash and GGUF layout",
+    "Native namespace and measurement qualification",
+    "Fresh recorder and authenticated Windows supervision",
+    "Actual token budget viability",
+    "Physical host and CPU uncertainty"
+  ],
+  "file_sha256": {
+    "research/gguf_inspection_039.py": "c5f1d85c0651a73ab42ceaf2eb4bc16da7f69c6299eab80babe17759e59f8be5",
+    "research/runtime_admission_039.py": "03b6e0a9e8cb00975c1fa4e75e5b68bfeab647ddb59170b1a0e4ce219d8e4dab",
+    "tests/test_runtime_admission_039.py": "594e327ab373c1c2e66c09d63e125a5ed50bea470efb2874e949433671c0d6cb",
+    "docs/BOSS-TRADER-RUNTIME-ADMISSION-039.md": "7c9888d72f010ee7d01b2a56dc3d4d73dc3aa1166afa511a99dbb14724bded22",
+    "docs/evidence/runtime-admission-039-synthetic.json": "9acd4d2738ba58dfe8d69c43418ad9e30d01d34282ce23d307f195a877f02acc"
+  }
+}
