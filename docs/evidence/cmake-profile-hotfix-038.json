@@ -1,0 +1,1097 @@
+{
+  "AEP_Gate_B": "HOLD",
+  "BUY_AUTHORIZATION": "NONE",
+  "authorization_comment": "https://github.com/tazmanked-bot/boss-trader-lab/issues/71#issuecomment-7248014656",
+  "baseline": "ac15f949996e137fe60b241269e819afc16ee71a",
+  "cmake_module_reference": "https://github.com/Kitware/CMake/blob/v3.31.6/Modules/FetchContent.cmake#L1924",
+  "inference": "HOLD",
+  "issue": 71,
+  "new_target_compilation": "NOT_RUN",
+  "new_target_configure": "NOT_RUN",
+  "new_target_qualification": "UNVERIFIED",
+  "offline_tests": {
+    "focused_038": 65,
+    "focused_new": 15,
+    "full_python_3_12_14": 800,
+    "full_python_3_13_5": 800,
+    "node_market_groups": 8,
+    "node_paper": 26,
+    "node_restore": 14
+  },
+  "owner_reported_target": {
+    "attempt_consumed": true,
+    "bubblewrap": "0.12.0",
+    "cgroup_empty": true,
+    "child_reaped": true,
+    "cmake": "3.31.6",
+    "configure_exit": 0,
+    "configure_output_bytes": 1724,
+    "elapsed_seconds": 1.3886,
+    "failed_plan_sha256": "f92f2cf5ef1f706f6dee563855d117f8dfdb87f013477e7eaf016d6b1704d90a",
+    "full_private_log_available_to_codex": false,
+    "gcc": "14.2.0",
+    "heartbeat_seconds": 16,
+    "heartbeat_unique": 4,
+    "os": "Debian 13",
+    "provenance": "Issue comment; not independently rerun by Codex",
+    "qualification_checks_true": 16,
+    "reason": "CONFIGURE_UNUSED_SECURITY_FLAG_OR_FALLBACK",
+    "supervisor_result": "BUILD_FAILED"
+  },
+  "physical_hardware_uncertainty": "UNRESOLVED",
+  "removed_flags": [
+    "FETCHCONTENT_FULLY_DISCONNECTED",
+    "FETCHCONTENT_UPDATES_DISCONNECTED"
+  ],
+  "revised_code_sha256": {
+    "research/controlled_build_037.py": "ba6ec508c31d0e9987bf92d45ca735ddc9520c3a2ee56944a8c595f4575c295c",
+    "research/portable_runtime_036.py": "9111c59c8ecfe0c4eff3adc04525cd40c9a9aa8993c4cc81a79ef026353034f5",
+    "tests/test_cmake_profile_038.py": "8fa483052d81e7e2906b3444552ff80c65e6c07eb767060a78684fe5f95a30ac"
+  },
+  "spending_ntd": 0,
+  "upstream": {
+    "cmake_file_count": 108,
+    "collection": "GitHub connector, immutable source references; no upstream configure/build/executable invoked",
+    "commit": "0978a6e9022fb9bd6874b86154ee304e81929b9f",
+    "dependency_custom_command_hits": [
+      {
+        "hits": [
+          {
+            "line": 21,
+            "text": "COMMAND ${GIT_EXECUTABLE} rev-parse --short HEAD"
+          },
+          {
+            "line": 31,
+            "text": "COMMAND ${GIT_EXECUTABLE} rev-list --count HEAD"
+          }
+        ],
+        "path": "cmake/build-info.cmake"
+      },
+      {
+        "hits": [
+          {
+            "line": 8,
+            "text": "file(DOWNLOAD"
+          }
+        ],
+        "path": "cmake/download-models.cmake"
+      },
+      {
+        "hits": [
+          {
+            "line": 157,
+            "text": "include(ExternalProject)"
+          },
+          {
+            "line": 162,
+            "text": "ExternalProject_Add(llguidance_ext"
+          },
+          {
+            "line": 170,
+            "text": "BUILD_COMMAND cargo build --release --package llguidance"
+          }
+        ],
+        "path": "common/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 21,
+            "text": "-P ${PROJECT_SOURCE_DIR}/cmake/download-models.cmake"
+          }
+        ],
+        "path": "examples/eval-callback/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 16,
+            "text": "execute_process(COMMAND ${GIT_EXE} rev-parse --short HEAD"
+          },
+          {
+            "line": 24,
+            "text": "execute_process(COMMAND ${GIT_EXE} diff-index --quiet HEAD -- ."
+          }
+        ],
+        "path": "ggml/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 273,
+            "text": "file(DOWNLOAD \"${GGML_OPENMP_INSTALLER_URL}\" \"${GGML_OPENMP_INSTALLER}\""
+          },
+          {
+            "line": 306,
+            "text": "file(DOWNLOAD \"https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-${GGML_OPENMP_LLVM_VERSION}/openmp/LICENSE.TXT\" \"${GGML_OPENMP_LICENSE}\""
+          },
+          {
+            "line": 328,
+            "text": "add_custom_target(ggml-openmp-runtime ALL"
+          }
+        ],
+        "path": "ggml/src/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 652,
+            "text": "include(FetchContent)"
+          },
+          {
+            "line": 665,
+            "text": "FetchContent_Declare(kleidiai"
+          },
+          {
+            "line": 674,
+            "text": "FetchContent_GetProperties(kleidiai"
+          },
+          {
+            "line": 680,
+            "text": "FetchContent_Populate(kleidiai)"
+          },
+          {
+            "line": 681,
+            "text": "FetchContent_GetProperties(kleidiai"
+          }
+        ],
+        "path": "ggml/src/ggml-cpu/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 75,
+            "text": "include(FetchContent)"
+          },
+          {
+            "line": 77,
+            "text": "FetchContent_Declare("
+          },
+          {
+            "line": 84,
+            "text": "FetchContent_MakeAvailable(CCCL)"
+          }
+        ],
+        "path": "ggml/src/ggml-cuda/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 154,
+            "text": "add_custom_target(et-uberkernel-map"
+          },
+          {
+            "line": 176,
+            "text": "add_custom_command("
+          },
+          {
+            "line": 205,
+            "text": "add_custom_target(et-kernels-embed ALL"
+          }
+        ],
+        "path": "ggml/src/ggml-et/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 80,
+            "text": "add_custom_command(TARGET ${KERNEL}.elf POST_BUILD"
+          }
+        ],
+        "path": "ggml/src/ggml-et/et-kernels/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 23,
+            "text": "include(ExternalProject)"
+          },
+          {
+            "line": 75,
+            "text": "ExternalProject_Add(htp-${V}"
+          },
+          {
+            "line": 116,
+            "text": "add_custom_target(libggml-htp-cat"
+          }
+        ],
+        "path": "ggml/src/ggml-hexagon/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 66,
+            "text": "add_custom_command(TARGET ${HTP_LIB} POST_BUILD"
+          }
+        ],
+        "path": "ggml/src/ggml-hexagon/htp/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 116,
+            "text": "add_custom_command("
+          },
+          {
+            "line": 213,
+            "text": "add_custom_command("
+          },
+          {
+            "line": 229,
+            "text": "add_custom_command("
+          },
+          {
+            "line": 238,
+            "text": "add_custom_command("
+          },
+          {
+            "line": 246,
+            "text": "add_custom_command("
+          },
+          {
+            "line": 256,
+            "text": "add_custom_command("
+          },
+          {
+            "line": 266,
+            "text": "add_custom_target("
+          }
+        ],
+        "path": "ggml/src/ggml-metal/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 49,
+            "text": "add_custom_command("
+          }
+        ],
+        "path": "ggml/src/ggml-opencl/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 4,
+            "text": "include(ExternalProject)"
+          },
+          {
+            "line": 9,
+            "text": "ExternalProject_Add("
+          }
+        ],
+        "path": "ggml/src/ggml-virtgpu/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 181,
+            "text": "include(ExternalProject)"
+          },
+          {
+            "line": 188,
+            "text": "ExternalProject_Add("
+          },
+          {
+            "line": 228,
+            "text": "add_custom_command("
+          },
+          {
+            "line": 243,
+            "text": "add_custom_command("
+          }
+        ],
+        "path": "ggml/src/ggml-vulkan/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 20,
+            "text": "add_custom_command("
+          },
+          {
+            "line": 32,
+            "text": "add_custom_target(generate_shaders DEPENDS ${SHADER_HEADER})"
+          }
+        ],
+        "path": "ggml/src/ggml-webgpu/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 21,
+            "text": "include(ExternalProject)"
+          },
+          {
+            "line": 28,
+            "text": "ExternalProject_Add("
+          }
+        ],
+        "path": "ggml/src/ggml-zendnn/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 45,
+            "text": "file(DOWNLOAD \"${URL}\" \"${ARCHIVE}\" STATUS status TLS_VERIFY ON INACTIVITY_TIMEOUT 60)"
+          }
+        ],
+        "path": "scripts/connect-download.cmake"
+      },
+      {
+        "hits": [
+          {
+            "line": 376,
+            "text": "COMMAND ${NPM_EXECUTABLE} ci"
+          },
+          {
+            "line": 456,
+            "text": "file(DOWNLOAD \"${base}/dist.tar.gz.sha256?download=true\" \"${archive}.sha256\""
+          },
+          {
+            "line": 485,
+            "text": "file(DOWNLOAD \"${base}/dist.tar.gz?download=true\" \"${archive}\""
+          }
+        ],
+        "path": "scripts/ui-assets.cmake"
+      },
+      {
+        "hits": [
+          {
+            "line": 330,
+            "text": "-P ${PROJECT_SOURCE_DIR}/cmake/download-models.cmake"
+          }
+        ],
+        "path": "tests/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 2,
+            "text": "# we only download the prebuilt binary, see scripts/connect-download.cmake"
+          },
+          {
+            "line": 65,
+            "text": "add_custom_target(${TARGET} ALL"
+          },
+          {
+            "line": 73,
+            "text": "-P \"${PROJECT_SOURCE_DIR}/scripts/connect-download.cmake\""
+          }
+        ],
+        "path": "tools/connect/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 44,
+            "text": "add_custom_target(llama-ui-assets ALL"
+          },
+          {
+            "line": 56,
+            "text": "-P \"${PROJECT_SOURCE_DIR}/scripts/ui-assets.cmake\""
+          }
+        ],
+        "path": "tools/ui/CMakeLists.txt"
+      },
+      {
+        "hits": [
+          {
+            "line": 58,
+            "text": "include(FetchContent)"
+          },
+          {
+            "line": 59,
+            "text": "FetchContent_Declare(boringssl ${BORINGSSL_ARGS})"
+          },
+          {
+            "line": 68,
+            "text": "FetchContent_MakeAvailable(boringssl)"
+          },
+          {
+            "line": 70,
+            "text": "FetchContent_GetProperties(boringssl)"
+          },
+          {
+            "line": 72,
+            "text": "FetchContent_Populate(boringssl)"
+          },
+          {
+            "line": 101,
+            "text": "include(FetchContent)"
+          },
+          {
+            "line": 102,
+            "text": "FetchContent_Declare(libressl ${LIBRESSL_ARGS})"
+          },
+          {
+            "line": 111,
+            "text": "FetchContent_MakeAvailable(libressl)"
+          },
+          {
+            "line": 113,
+            "text": "FetchContent_GetProperties(libressl)"
+          },
+          {
+            "line": 115,
+            "text": "FetchContent_Populate(libressl)"
+          }
+        ],
+        "path": "vendor/cpp-httplib/CMakeLists.txt"
+      }
+    ],
+    "files": [
+      {
+        "git_blob": "e37c8aa4cbe751ad4f1dc1ecdc11340c9c662b45",
+        "path": "CMakeLists.txt",
+        "sha256": "b3ad1ec4d488f95e157790482bfcd68b7f714f975cc0cbeac8fa05e7f737c96a",
+        "size": 11159
+      },
+      {
+        "git_blob": "0b044228aff8360607fbb4378cd0511df53bc0c6",
+        "path": "app/CMakeLists.txt",
+        "sha256": "dd138d98f4ec67f5e286b1ea37e4f480d8a22bfd13e0ec5adab71dd8db28e1aa",
+        "size": 872
+      },
+      {
+        "git_blob": "5fcd2882afc9d96ccc1c28396b91e5e46c93f66c",
+        "path": "cmake/arm64-apple-clang.cmake",
+        "sha256": "80d01144241c7a45d1c35461aab1256364f8c7e714c3401a8097a567a8179e03",
+        "size": 555
+      },
+      {
+        "git_blob": "f16e280ec6609c13ad1546b7a0cd97ee07e37776",
+        "path": "cmake/arm64-linux-clang.cmake",
+        "sha256": "feb7bd04443531e2287638c23a8d1873203d72a2da95e03f9c28433b27e24bd1",
+        "size": 587
+      },
+      {
+        "git_blob": "cdba4e749479fe410a83569da290a292f910979b",
+        "path": "cmake/arm64-windows-llvm.cmake",
+        "sha256": "f0a603529ab01d7f87b9774f6ac6a6998ec660cb975927859917034e1a8f6319",
+        "size": 635
+      },
+      {
+        "git_blob": "370f2b3d212797255bc64ef38542e92a572c0e7d",
+        "path": "cmake/arm64-windows-msvc-cuda.cmake",
+        "sha256": "e79eb3e2729f20f4a12938c237916eacffd0855e2ebc0eca1900786a9d43f259",
+        "size": 1308
+      },
+      {
+        "git_blob": "c7005950c5612d1d93ca728386b10806b0043106",
+        "path": "cmake/build-info.cmake",
+        "sha256": "d5cb300d2a3665eac85370617853a143a4f4a7884977f83d0635b18699f93eee",
+        "size": 1319
+      },
+      {
+        "git_blob": "ee8d5bf7b1f2a115e48895b28f25ce06b74b1d6a",
+        "path": "cmake/common.cmake",
+        "sha256": "3f81f000e986f9bd2c05d97dfb6a5d3748f6a873e67ffaf8ee260ed44260e459",
+        "size": 2089
+      },
+      {
+        "git_blob": "de252906a01fbcf2d2a3cf538d2f683c48420dbd",
+        "path": "cmake/download-models.cmake",
+        "sha256": "6cf1368093d7207c5ddd40f8c9841e50621b71e57d2fd0c13afda3b84a973eb0",
+        "size": 505
+      },
+      {
+        "git_blob": "1a4c24ebf6adeb1126e626f56de601621179353d",
+        "path": "cmake/git-vars.cmake",
+        "sha256": "411507be4e991f2afc0007905a95bbf848176a282189d0e27d7df1d48974290d",
+        "size": 717
+      },
+      {
+        "git_blob": "de066603ba5e99d0ae4633647e69ef435f6824fd",
+        "path": "cmake/license.cmake",
+        "sha256": "083515dff8a9b8696e348c7c616934e53941a7db30e1b3f092576632e9a2d1d4",
+        "size": 1445
+      },
+      {
+        "git_blob": "faed7fb7831a48d76202ab83ad44f8eccdc23f25",
+        "path": "cmake/riscv64-spacemit-linux-gnu-gcc.cmake",
+        "sha256": "6a2ef73adf92ed68c38820b7503d3e423f27c426306ef4cfaea5d88b4eb51cb8",
+        "size": 1463
+      },
+      {
+        "git_blob": "5456e48fd2c6db107945ac85ff8e36e686fb946a",
+        "path": "cmake/win-app.cmake",
+        "sha256": "05f66da0caecfe3ba8781cd8d22291009b996857e3b0a2e7e13869d5698ebf32",
+        "size": 2529
+      },
+      {
+        "git_blob": "77e79140798b2fcee2d84a3abdeab315c08b7a03",
+        "path": "cmake/x64-windows-llvm.cmake",
+        "sha256": "416e1385f9ac92ff29e2158da8b1894ae2cfccc3bb024eb46c3b937cb42477a8",
+        "size": 139
+      },
+      {
+        "git_blob": "8e3c88dac9dc748bd440ba9e83b767fd53265378",
+        "path": "common/CMakeLists.txt",
+        "sha256": "cee97aaaf010bd065c36d300e63d8daeb7beaa09c5ad0a5598825cac50706d07",
+        "size": 5200
+      },
+      {
+        "git_blob": "2174f4519a64ad1195f5982cde49eb81570e68b8",
+        "path": "common/parsers/sources.cmake",
+        "sha256": "c2fab372ca14b7ed47406ff03a8cbab0d09bbcabfdd97d4a2f72587ef6df5c94",
+        "size": 1155
+      },
+      {
+        "git_blob": "39f802d250e141135aafe05f532192e435ce135f",
+        "path": "examples/CMakeLists.txt",
+        "sha256": "9b1dcd8296f33b0accfbe2c55e06a37aefb00b47859fa4f2e24744fb317507f8",
+        "size": 1005
+      },
+      {
+        "git_blob": "1d7c2a0f6e7fce160d0f2f6fd663b44fea963c24",
+        "path": "examples/batched/CMakeLists.txt",
+        "sha256": "c7fdbb56aa7daca62ac30b202309e77c1738252fa27dd97463cc04178dd28b5d",
+        "size": 239
+      },
+      {
+        "git_blob": "d921af9a495dbaf71a7497209ee0c23a0e3e6f07",
+        "path": "examples/convert-llama2c-to-ggml/CMakeLists.txt",
+        "sha256": "3a90137e9eb64772b72ba1b7141d4ec4bd34d5868a0b9b31312388a6bb44c720",
+        "size": 313
+      },
+      {
+        "git_blob": "fb1c7e258147017d90538d9b2e3297d79287c344",
+        "path": "examples/debug/CMakeLists.txt",
+        "sha256": "71624de72a3fc484849b4f2b696d5429cdff31468a805484d7ad6ad7ec88f80f",
+        "size": 235
+      },
+      {
+        "git_blob": "42a84b2dfe5f724fa0f62144027223518b6a325a",
+        "path": "examples/diffusion/CMakeLists.txt",
+        "sha256": "8c8a32992a7797996c026922d463da85cd1a938c56480484af2704533e871ecf",
+        "size": 490
+      },
+      {
+        "git_blob": "0634c7bd8202cb41b5fcc2f7810afa29b3c11d8d",
+        "path": "examples/embedding/CMakeLists.txt",
+        "sha256": "1cf460f35453625d5399d6b9d115f56ee8e388a0fc0939b0e6e95ac2e6216c56",
+        "size": 243
+      },
+      {
+        "git_blob": "96e1e1b3532742f1abe4af9f8ce9f672d19ff14c",
+        "path": "examples/eval-callback/CMakeLists.txt",
+        "sha256": "91a917c3a436c8cb3fae0b0f0cfa6b835d1dae62cda486f770a3bd3ef2dc8b1a",
+        "size": 1322
+      },
+      {
+        "git_blob": "aa68cbd78a8644bf68bd402b5d9cc2740e58ddb1",
+        "path": "examples/gen-docs/CMakeLists.txt",
+        "sha256": "1a51f5893ace277af6164ac6501e5574bf7c1bb59092d3e66f5a63b7406ea710",
+        "size": 241
+      },
+      {
+        "git_blob": "f0fb8232a663813a186f526b27ed8ce0267fb6e4",
+        "path": "examples/gguf-hash/CMakeLists.txt",
+        "sha256": "5859738cc2c62f7e4339af78a7cb6e03c4aa83b882d5245faa86408b61889729",
+        "size": 243
+      },
+      {
+        "git_blob": "fb04eb83f34ce16059d0e56fbd1759849e873741",
+        "path": "examples/gguf/CMakeLists.txt",
+        "sha256": "88385c090deb2b2778f539ac346a8d352a66613352165e6fbc1eea5aa9df28a6",
+        "size": 219
+      },
+      {
+        "git_blob": "c0fedbbff5bde2f49c991397053f759df13a6a38",
+        "path": "examples/idle/CMakeLists.txt",
+        "sha256": "d5bb9f24883b5c75f6aaa9909b1ca8e2c74ab8572516fbb1f2fc3d992b77118e",
+        "size": 233
+      },
+      {
+        "git_blob": "20c9e3b2c1fdf5bcac0c5a1d5615e60352d00a98",
+        "path": "examples/llama.android/lib/src/main/cpp/CMakeLists.txt",
+        "sha256": "5730e1d299185cfa893d3923aa1f2bf9da401bb9e2ffa8663337ab228e39e442",
+        "size": 1658
+      },
+      {
+        "git_blob": "5d6e604fa981dbbd01b2c9bfab5f0103a225414e",
+        "path": "examples/lookahead/CMakeLists.txt",
+        "sha256": "3235a9270094d67bfda33c3c0ac5fce981de35d33fdc8d8446775d224deca47d",
+        "size": 243
+      },
+      {
+        "git_blob": "09f7d2e3c9220bdc1461d9f84af833bec0c9e7e3",
+        "path": "examples/lookup/CMakeLists.txt",
+        "sha256": "1b02f01a4b7a4ef90a97684ccdf711560300b83dfafbe21d35ddbe26165d29a5",
+        "size": 989
+      },
+      {
+        "git_blob": "4fb7a96aae3abe5a016e19987c0e69eae4ce6740",
+        "path": "examples/parallel/CMakeLists.txt",
+        "sha256": "dceb77b9d969a0dd3f3d16903c0d7705a148f4ca723439e3122d9610d0579fbd",
+        "size": 241
+      },
+      {
+        "git_blob": "12558cc25572acefba4493d73b63db801a5382ed",
+        "path": "examples/passkey/CMakeLists.txt",
+        "sha256": "fe2666390ccb9c1707c6bfdbb2703369bdb8da4cb950b0ca0084feda9a331d5e",
+        "size": 239
+      },
+      {
+        "git_blob": "5927ff8a852d6e47395b8318e2fe92f12a2e7cf3",
+        "path": "examples/retrieval/CMakeLists.txt",
+        "sha256": "115bede727d6955484ed32c0deb755aa31bbbdcdc65e367ea39ead4e8226ab51",
+        "size": 243
+      },
+      {
+        "git_blob": "567f7fbbbf43a959c8d8f71705f6700c607f90dc",
+        "path": "examples/simple-chat/CMakeLists.txt",
+        "sha256": "d938b71d4de5058258d71b1c3264f476a9786195bd0bc84fd9ac1e840b51f3d2",
+        "size": 234
+      },
+      {
+        "git_blob": "04fe1291c23d481f8f02b694bd2371e1eba9829d",
+        "path": "examples/simple-cmake-pkg/CMakeLists.txt",
+        "sha256": "4218d9eb559a281c535107a17f15c485170b245b13f059104e13e8cb328fce26",
+        "size": 487
+      },
+      {
+        "git_blob": "104ecabfd72360aa8237a14e66179bcff62682c3",
+        "path": "examples/simple/CMakeLists.txt",
+        "sha256": "c4acc5493295ac4b9a1223f60004e6ea5b054efd75d5f3dc498032c464b24817",
+        "size": 224
+      },
+      {
+        "git_blob": "5ef3b4131f2a1f037c75ee7563da63624ad2b66c",
+        "path": "examples/speculative-simple/CMakeLists.txt",
+        "sha256": "e8939bcec6e731ce051f7311fe63595d6e1916c543ce4ee9001b9c13a80c6468",
+        "size": 261
+      },
+      {
+        "git_blob": "b4e20c717a21e231bd4c44f080419f3952380d20",
+        "path": "examples/speculative/CMakeLists.txt",
+        "sha256": "15d32bd07f65b4bb1e35b7e9e08ed59d621473cc16e47206426b2b6589b62008",
+        "size": 247
+      },
+      {
+        "git_blob": "40e44eefc8a83f048c7f95ce5be741ad6a464f90",
+        "path": "examples/sycl/CMakeLists.txt",
+        "sha256": "d2705afee47e2d677f7c7f89645bb4b42b65d11cb7e45ef6b16c0bc8cd2bc177",
+        "size": 341
+      },
+      {
+        "git_blob": "6ceb3359e5260efe1141df163bdc11e78d202f6e",
+        "path": "examples/test-cmake/CMakeLists.txt",
+        "sha256": "d83127867af6a7cd28db5eb85bba2f8fbb84d7f7cb1e185b9895e0f623b8c38a",
+        "size": 576
+      },
+      {
+        "git_blob": "8bb20d0f21381f0419c3de16a7326550b3b7d4d3",
+        "path": "examples/training/CMakeLists.txt",
+        "sha256": "4a51519d6982603238d45030d5333c30128f36dc187acd1d3826063920b9281c",
+        "size": 241
+      },
+      {
+        "git_blob": "119669204c98565f00dfca51e2131ece39916237",
+        "path": "ggml/CMakeLists.txt",
+        "sha256": "2c9db8d6ac241e253fa979ee53ba66fc0678aee45f3a262b8f6afc59c86228b5",
+        "size": 21909
+      },
+      {
+        "git_blob": "67511e2d56a6cf2e3bbcd000e6c7ad5d0535a2bd",
+        "path": "ggml/cmake/FindNCCL.cmake",
+        "sha256": "496ad9fbb75ce307f8142ed2dc8fa1ea1baaaef70e51b8d0b153ebd191b650f8",
+        "size": 964
+      },
+      {
+        "git_blob": "1a4c24ebf6adeb1126e626f56de601621179353d",
+        "path": "ggml/cmake/GitVars.cmake",
+        "sha256": "411507be4e991f2afc0007905a95bbf848176a282189d0e27d7df1d48974290d",
+        "size": 717
+      },
+      {
+        "git_blob": "42b65a58051c83927a24f64329e8967b19730756",
+        "path": "ggml/cmake/common.cmake",
+        "sha256": "b4e0804e36d6295889da4df37e1c0902149c24101d84a6b043e136922b643956",
+        "size": 5418
+      },
+      {
+        "git_blob": "fe001a042a6a811b570e46f304a5585558fbea1b",
+        "path": "ggml/src/CMakeLists.txt",
+        "sha256": "bae77e31bc3498973b435e29681c74e8a28857e84383698ef3b88ca2fb6b900a",
+        "size": 27496
+      },
+      {
+        "git_blob": "5b46b79d5189c0f66c184a2fe4032c5230f0ebe6",
+        "path": "ggml/src/ggml-blas/CMakeLists.txt",
+        "sha256": "8722818272683553481d5d36a3dce68c082731a9746d79ea31eb36edcd40f5ee",
+        "size": 4590
+      },
+      {
+        "git_blob": "aee5e7b06e51f5f9e36e31389798099d498d7f41",
+        "path": "ggml/src/ggml-cann/CMakeLists.txt",
+        "sha256": "a61c05231e4ae8748c76febb4dfc214f856789caba5e0edd7d0c802bba3b172a",
+        "size": 3476
+      },
+      {
+        "git_blob": "8327c52e6daec622fc4462ba4eb12f270e4af621",
+        "path": "ggml/src/ggml-cpu/CMakeLists.txt",
+        "sha256": "b69ed1a14063642c47c70b7b4c67177388e02ee3c27d2e7adfde9ed5ba5859bf",
+        "size": 33159
+      },
+      {
+        "git_blob": "5533668ec4ab18ff7261865e43be0100de65e5bf",
+        "path": "ggml/src/ggml-cpu/cmake/FindSIMD.cmake",
+        "sha256": "c36807121bb1452dfb1ab39a7b366bd49f454c49b43b1df4b7c54f038c824d49",
+        "size": 2651
+      },
+      {
+        "git_blob": "c8a4d4b4ec9335164617f3f35529d405371c9205",
+        "path": "ggml/src/ggml-cpu/cmake/FindSMTIME.cmake",
+        "sha256": "81fc6290d1b2fdc30746c222fe993cc7403942ca388f9db0c5885ef568929adb",
+        "size": 2075
+      },
+      {
+        "git_blob": "b36cb6d3a9d9d157064b7348c24ba0875b812320",
+        "path": "ggml/src/ggml-cpu/kleidiai/CMakeLists.txt",
+        "sha256": "305d5a47e237a5dcfba62f19e24c4fdaa68286e6397d779fef68cf06f87ad14b",
+        "size": 417
+      },
+      {
+        "git_blob": "297d9ffc9d4afeac2ee0eb93f1775ce0f0c6e308",
+        "path": "ggml/src/ggml-cuda/CMakeLists.txt",
+        "sha256": "758913e522a4280ac1f27e62111b5773d47babea319cbae58ff8606fe24fde60",
+        "size": 11145
+      },
+      {
+        "git_blob": "ee0ee3759a916e5a78a763b4f00551e01717119d",
+        "path": "ggml/src/ggml-et/CMakeLists.txt",
+        "sha256": "8df0d876d60d0b1194c513ceb9f8d1e4302dbf5e26c59bef9fa7756bd704098d",
+        "size": 6515
+      },
+      {
+        "git_blob": "cc01ecbb1802368f82e99290d799a7f81eb5f7e3",
+        "path": "ggml/src/ggml-et/cmake/embed_one_kernel.cmake",
+        "sha256": "f53144d31408cd4381061f72aba0441e6a4055ec5829bd09c9d2582bdf9995d5",
+        "size": 517
+      },
+      {
+        "git_blob": "4b6baab43ab1bccb89aa4b8a52fcfc79287844cb",
+        "path": "ggml/src/ggml-et/et-kernels/CMakeLists.txt",
+        "sha256": "5f4a62be4a0f7ba40a1005a16eaa5e13fb9dbb94ce793a0eef1d235a64d0a1c3",
+        "size": 5559
+      },
+      {
+        "git_blob": "9444f732132d96c60b9491a69d1c58c0f1c60f7c",
+        "path": "ggml/src/ggml-hexagon/CMakeLists.txt",
+        "sha256": "30146e16cf331487276c32fbc343b91f454580b8fd9b52c0ad042d461cb26438",
+        "size": 5195
+      },
+      {
+        "git_blob": "b5d6d55daf4189f936a29090e128abc495a70449",
+        "path": "ggml/src/ggml-hexagon/htp/CMakeLists.txt",
+        "sha256": "86d45ae3b7f533712e0e8b65cd5939b0e6b576b295f63491c457c1e7e7e02d5e",
+        "size": 1732
+      },
+      {
+        "git_blob": "3eff2a3986e790ee5826bdebf423aac3f7ddda10",
+        "path": "ggml/src/ggml-hexagon/htp/cmake-toolchain.cmake",
+        "sha256": "10c38f76324a9ef05f7aa19a76c951373740d42cf4b415956038e07718679a5e",
+        "size": 5480
+      },
+      {
+        "git_blob": "75d4d60e87989f9d79062f55d4942023807f1459",
+        "path": "ggml/src/ggml-hip/CMakeLists.txt",
+        "sha256": "644205340d2c421abffcf2750508007fb8a168f9d01a1cd6000131a858e5f274",
+        "size": 4309
+      },
+      {
+        "git_blob": "91691b223669d723de7f9dbf57c784b4e0b344f3",
+        "path": "ggml/src/ggml-metal/CMakeLists.txt",
+        "sha256": "0809f38e6badeaf9e476ca1ca26e0013180b0003d16a40b1d9b2820e4a5c6bf4",
+        "size": 13027
+      },
+      {
+        "git_blob": "721621a1d815ad5956d27a755511faaf14e8fbfe",
+        "path": "ggml/src/ggml-musa/CMakeLists.txt",
+        "sha256": "aa3979790848ee36c2dbc01277a1345c7db35f9aa0e7c478dadb5628b39d40c7",
+        "size": 3911
+      },
+      {
+        "git_blob": "20dd595c7e757abaada77ddc802142b39b8fe905",
+        "path": "ggml/src/ggml-opencl/CMakeLists.txt",
+        "sha256": "6beb4a2bf037716ba5b707a02081fdc089fc96dbd8b101dc4a575d6a6ee1abf3",
+        "size": 8725
+      },
+      {
+        "git_blob": "347c24f4f5269d4603ddc16ffb7df2f8ac055d42",
+        "path": "ggml/src/ggml-openvino/CMakeLists.txt",
+        "sha256": "8e54e9ac6d14240ae458b844c6914264cadb2730f7aa28fb33b34f988f3c2c7e",
+        "size": 1317
+      },
+      {
+        "git_blob": "8976651238a188b5507b034a77d612a884cb59ae",
+        "path": "ggml/src/ggml-rpc/CMakeLists.txt",
+        "sha256": "e4d2d69cb8d74478d9192d791dfe7fbd75ef3477b88c9cb8eef522b516618c99",
+        "size": 1855
+      },
+      {
+        "git_blob": "35d36e583734c7b46961938150c2511383179983",
+        "path": "ggml/src/ggml-sycl/CMakeLists.txt",
+        "sha256": "28247ceb68a467dead7400e6b03d387c0335f817e200db0947a9ea02c5b86c57",
+        "size": 12999
+      },
+      {
+        "git_blob": "e6b020beb5bfa5ba6a18ac2ea326b5e2daed9704",
+        "path": "ggml/src/ggml-virtgpu/CMakeLists.txt",
+        "sha256": "2c5ca62a55f452d9ea95ef3ba276abdfe40738d7beedcc845956a971125d7d2a",
+        "size": 2706
+      },
+      {
+        "git_blob": "0b49c403b9a00221361db6b7493013647be2f1bc",
+        "path": "ggml/src/ggml-virtgpu/backend/CMakeLists.txt",
+        "sha256": "9b3ca0ffe5db26a210d43faa7c89879dddf47bf69ea1a1a9ef175b39d1324636",
+        "size": 881
+      },
+      {
+        "git_blob": "682b90e1629be9bc914262849a6e7ff4004baa7e",
+        "path": "ggml/src/ggml-vulkan/CMakeLists.txt",
+        "sha256": "8e2a13900f9ed6f63613bff0a2e316a5fd2e90b8426fcf9d64110ac4474ac990",
+        "size": 10823
+      },
+      {
+        "git_blob": "cbe7a68bf3727afcf9761c87e33ac9090ff7ae5d",
+        "path": "ggml/src/ggml-vulkan/vulkan-shaders/CMakeLists.txt",
+        "sha256": "0cb2c1fd49730793094cbaca4a46d0e0fc56c8f279aa9712a4e7a53535400d64",
+        "size": 1696
+      },
+      {
+        "git_blob": "2eacca7f2b3b379a64383d4a01866d03bd9c9025",
+        "path": "ggml/src/ggml-webgpu/CMakeLists.txt",
+        "sha256": "aa19125326050c3e0ae768f31f43a61b8150805a4b330853662b955e8ef34b2a",
+        "size": 3171
+      },
+      {
+        "git_blob": "0a723ce4de28646f62c0cc06e66273d0092f381f",
+        "path": "ggml/src/ggml-zdnn/CMakeLists.txt",
+        "sha256": "50e5b114c2268fb5df1f308a0953d6437991b98a5fe9b2998c8a448d4e9f9fc8",
+        "size": 1227
+      },
+      {
+        "git_blob": "6e393d6b665146ee398fee3291ed33043f975a75",
+        "path": "ggml/src/ggml-zendnn/CMakeLists.txt",
+        "sha256": "3cf3f30e2a419a3b22e99c46e9b293f6f1116d24d1853e6029055d9e031a29c2",
+        "size": 3455
+      },
+      {
+        "git_blob": "93c76d609a61a1e616d2aa1e12d8eec060fb15ad",
+        "path": "pocs/CMakeLists.txt",
+        "sha256": "b1d670ec043f6bd4b34be41ebaf1042ce670e93db0c9e910d4dc63c90e0df3d3",
+        "size": 229
+      },
+      {
+        "git_blob": "f3776268ab6941caf9d4abd48c4dd02863f98279",
+        "path": "pocs/vdot/CMakeLists.txt",
+        "sha256": "7aea4bb7bc71605f62c044ef5320cdbb3242a97fb057292b3cb1ef8a45d46c6b",
+        "size": 399
+      },
+      {
+        "git_blob": "da340b2688702b666f02277ec1bbb4b050dcae90",
+        "path": "scripts/connect-download.cmake",
+        "sha256": "f8c5988cb44dde0a2aa6294987c626a6e523a115892d6aa5e63eb1832c82d878",
+        "size": 2800
+      },
+      {
+        "git_blob": "dec34ebda96cd61fb2034536e3b57294dc3192f0",
+        "path": "scripts/ui-assets.cmake",
+        "sha256": "d3abf3ced6aa329a000b6c0df9c19fabfa83581d95f90b1cdd686007edb5fa8e",
+        "size": 20614
+      },
+      {
+        "git_blob": "97250c2e885645386702f516d1f00ff2c9b121f2",
+        "path": "src/CMakeLists.txt",
+        "sha256": "802f9f3eced47f2396f2e8b7534050361e72882cffe2619fed6653d11b1f474d",
+        "size": 2004
+      },
+      {
+        "git_blob": "4224a15aef607f25d1676f804c2e7439f8dcf9f7",
+        "path": "tests/CMakeLists.txt",
+        "sha256": "517e9a200180b9e3f687ac67b08749fa673b1de5e620b7c076d3d96208133cc1",
+        "size": 19305
+      },
+      {
+        "git_blob": "6a6592c7bff38e52c8dfefc9dd36d9ef2a18da87",
+        "path": "tools/CMakeLists.txt",
+        "sha256": "13f3219d2858128c469330aafbdf7ded61291a6a3a8785d16d8ffa4de7059d48",
+        "size": 1084
+      },
+      {
+        "git_blob": "f6ed257f556c9534412ac86e5b8d31498675346c",
+        "path": "tools/batched-bench/CMakeLists.txt",
+        "sha256": "6ab4f1741f2d2c95506e0ce2d67521baab07a28077383f752ff4a1db6666c95a",
+        "size": 745
+      },
+      {
+        "git_blob": "8449cdbaffcd43e13ac875a049ad0083fdca5e05",
+        "path": "tools/cli/CMakeLists.txt",
+        "sha256": "6094ef7727f29dc18d88765611a6771deb083f9e3acf3b5d18eca8706349c5a7",
+        "size": 772
+      },
+      {
+        "git_blob": "a310251eff6e18c5ab09787066d7c76afa673e8f",
+        "path": "tools/completion/CMakeLists.txt",
+        "sha256": "e0d4a61bfa231df06803349aaffc4bfaa86d85ac1a6788a5c021c4b7a6099fbc",
+        "size": 724
+      },
+      {
+        "git_blob": "9a21ea7a2b0391ebf9dfa101117a5c0651238d5e",
+        "path": "tools/connect/CMakeLists.txt",
+        "sha256": "06ac37be8fdbf5d4a5149e3daf25508d4624911f0c5a75958498d3a06f3e97f4",
+        "size": 3217
+      },
+      {
+        "git_blob": "c0f2c2407051f8032c539bd53d6269b4136efddd",
+        "path": "tools/cvector-generator/CMakeLists.txt",
+        "sha256": "40b16b58e0ab662efc5089a4e5a6e72ef79f9adbb8e3dda892561788385b88c0",
+        "size": 304
+      },
+      {
+        "git_blob": "b122a87523030ca43bbc55d1863d4a4296872d94",
+        "path": "tools/export-lora/CMakeLists.txt",
+        "sha256": "e86289a064c28bfe45ac0bcabe492157a49a73b224d123fd0a2b7d8ef8abab57",
+        "size": 284
+      },
+      {
+        "git_blob": "8acdaef3712a35e0ce6f4fe74903626aab42b3a7",
+        "path": "tools/fit-params/CMakeLists.txt",
+        "sha256": "c4824a2ee48dfa20009c8ce0f998906427f8d98ba0700b246ea95be8482bce62",
+        "size": 724
+      },
+      {
+        "git_blob": "b40e07ab5aa236d3bb547ae701090b6dc7c4d0f5",
+        "path": "tools/gguf-split/CMakeLists.txt",
+        "sha256": "82a4bacd338ebb2bf2b1f566e9fa81c6e36c64ad49b91d771e8151aec7830721",
+        "size": 282
+      },
+      {
+        "git_blob": "361c4577d85bec2737376344658867a449142084",
+        "path": "tools/imatrix/CMakeLists.txt",
+        "sha256": "6c0fe64d9aa4a3712f97f24ac2cc58fe64a0aeb5caecc33c4c57473cfdfba0f8",
+        "size": 422
+      },
+      {
+        "git_blob": "b1c35ee88a5f0e8dd28c296402222bfd4cf72fcc",
+        "path": "tools/llama-bench/CMakeLists.txt",
+        "sha256": "0d3c923bfc475ecf498160ff453db21e5ccbf0d512c75e52dcef828999a92e64",
+        "size": 699
+      },
+      {
+        "git_blob": "f1ec3c456645c34aecbf418e1f847a14291968f6",
+        "path": "tools/mtmd/CMakeLists.txt",
+        "sha256": "64d63b885fa44379bae22db78239f00e657e628dbcda1e43c38f75529f0e80b3",
+        "size": 6213
+      },
+      {
+        "git_blob": "0eee9acd406e209320c948b6dcd1a0dd395987aa",
+        "path": "tools/perplexity/CMakeLists.txt",
+        "sha256": "5667e9fd89bf8fd6619f606c36cbe10a62a33a30848ba917c8ee40c154e62696",
+        "size": 724
+      },
+      {
+        "git_blob": "eead4c859513a6dbb201a71a403d4233f57bbfef",
+        "path": "tools/quantize/CMakeLists.txt",
+        "sha256": "6c83d543401a38879ebd935cac9c2b7226aa134cafd4016f7681dc70f9dbc64e",
+        "size": 710
+      },
+      {
+        "git_blob": "643eb0292775f24966885a3a35945f5de65e7fcf",
+        "path": "tools/results/CMakeLists.txt",
+        "sha256": "e1099836927d01c95d7e55a42a876f766453e743b395eabe85c08b3627d04e1e",
+        "size": 276
+      },
+      {
+        "git_blob": "2891c7d034cf289f2674266721bd638ba01ced9a",
+        "path": "tools/rpc/CMakeLists.txt",
+        "sha256": "75482f1159e945f4e6c1b15f8b04b907ce954da5b4cd632ec595593807bc2028",
+        "size": 848
+      },
+      {
+        "git_blob": "4f3fa2458bc3bcf031f8d0396278f6445cc43b71",
+        "path": "tools/server/CMakeLists.txt",
+        "sha256": "1974622da49a72c8f9e244ad70d70c42a913ab390ef705985e7bdb763230e737",
+        "size": 1970
+      },
+      {
+        "git_blob": "1e1836575854da3c0b5d34dd4ac7e7d6c31c2e86",
+        "path": "tools/tokenize/CMakeLists.txt",
+        "sha256": "075b45f7115774dd35e22d1235301081ec2b298b3ed27bf414ee015ce457e9ee",
+        "size": 277
+      },
+      {
+        "git_blob": "0a0b5730eaa6b57017e19f0e08c41d65ff5e3d79",
+        "path": "tools/tts/CMakeLists.txt",
+        "sha256": "d268791a289c8b112183ddcf31bec80415535478712eaf3470dac5fd35cb1173",
+        "size": 273
+      },
+      {
+        "git_blob": "f07983882621fdf351bec3e0d66e9d0b5c55cc18",
+        "path": "tools/tuning/CMakeLists.txt",
+        "sha256": "f4643bad643768ad4cbaab5079b68bac98f0fc90b96a056dcd2e343d738e48a3",
+        "size": 373
+      },
+      {
+        "git_blob": "79ffe9fc17188cf6c37badf095fbe49cea30a49b",
+        "path": "tools/ui/CMakeLists.txt",
+        "sha256": "51b6c585fab1dcb59a44aad2bf81b927fa3e62a6ac33308a82f93b604ff6bf72",
+        "size": 3010
+      },
+      {
+        "git_blob": "cfc5ea9c9e518d700a1812fb2e0a7beafca15065",
+        "path": "tools/ui/sources.cmake",
+        "sha256": "82b9abe7ba3d2e87e533db8550f8091f4525c02da0e7b144471783109ce4ce43",
+        "size": 296
+      },
+      {
+        "git_blob": "4479dafcad0c1ccd59061b42c8bcbaa2c3ca72c7",
+        "path": "vendor/CMakeLists.txt",
+        "sha256": "97242b05cf7d56231b05afa991036260025b9d6fe4f003dbc997dd7f5d2be06b",
+        "size": 265
+      },
+      {
+        "git_blob": "f3933adbe0403cce6301c0098b9288e89f0383e7",
+        "path": "vendor/cpp-httplib/CMakeLists.txt",
+        "sha256": "51bcda3e93dbe1aca7d0a8d701521825d68e2e50911aaae1502513cbe9690c4d",
+        "size": 6813
+      },
+      {
+        "git_blob": "1654eb1850a63b742e72b2d81bf40c442c29571c",
+        "path": "vendor/hash/CMakeLists.txt",
+        "sha256": "80d1dd6d096d84375b94290ce75e447a8ba5ce2d6664e4cc3104eb1f0ff02919",
+        "size": 1010
+      },
+      {
+        "git_blob": "8c706b62fa3cec7b7a43c7986dfbab3054e8ae5c",
+        "path": "vendor/miniaudio/CMakeLists.txt",
+        "sha256": "9a3543fefb18a888e3da5ef0d4d50a0cb966e6805b3be6dfbfe807bf481ea1ad",
+        "size": 245
+      },
+      {
+        "git_blob": "630b3748ac02b9950f2ecb5a41ffc375c0fbc743",
+        "path": "vendor/nlohmann/CMakeLists.txt",
+        "sha256": "1b8d383ce777413f3659548cd51b48af094b39134622ed08bbc474c406b621ce",
+        "size": 237
+      },
+      {
+        "git_blob": "f0c148500da2d4a4bd1afa9a24ec55cc5de46657",
+        "path": "vendor/sheredom/CMakeLists.txt",
+        "sha256": "a3fa72186159c3fe9760756f58563e4c7d653e5dc9f188be3e1ca254174ca34c",
+        "size": 241
+      },
+      {
+        "git_blob": "7eeb972d2db051f204ec8715872341274c2692f7",
+        "path": "vendor/stb/CMakeLists.txt",
+        "sha256": "02786b5b71407d289165dc70e23c710e40fe2f7c98fb0900ed0940ac51938c54",
+        "size": 333
+      }
+    ],
+    "git_blob_hashes_independently_checked": true,
+    "repository": "ggml-org/llama.cpp",
+    "tree": "5e472b707005dec79feedd0942c3814fb88b9a6d"
+  },
+  "warning_policy": "UNCHANGED_NO_ALLOWLIST_OR_LOG_REWRITE"
+}

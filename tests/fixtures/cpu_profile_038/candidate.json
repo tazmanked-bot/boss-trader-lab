@@ -1,0 +1,37 @@
+{
+  "after_git_blob": "56204f6b823cdb1a4e109af6d05f3e811dfebab7",
+  "after_sha256": "560e9ab354e5f4f64672fa2ec31bc29d1817fd3c4e566bd408fd51d44000a92e",
+  "before_git_blob": "af1cebad131d17118c26634faccb9a6e0c08a6f9",
+  "before_sha256": "c69735f83caf854172cac78eed2cbc022ef81c077e5f6aca55a49d3404a02331",
+  "excerpt_after_sha256": "236dc98cec7f0748d67d446bbde8d9207e3c6bf8341da7b584cae30540723be6",
+  "excerpt_before_sha256": "cefa8c99ebfe6f4b3bde6747f485436619795641b7bb6ea8af9ae1be57676e8b",
+  "excerpt_lines": [
+    1,
+    109
+  ],
+  "patch_sha256": "686f850d6e3523330dc0bff7c3eb71af80e4b0ba9f58abba618a5d847924c609",
+  "path": "ggml/src/ggml-cpu/arch/x86/repack.cpp",
+  "provenance": "Local review-only const-parameter proposal; historical issue 12164 is not an official fix commit; no cherry-pick claim",
+  "replacements": [
+    [
+      "ggml_fp16_t *x, ggml_fp16_t *y",
+      "const ggml_fp16_t *x, const ggml_fp16_t *y"
+    ],
+    [
+      "__avx_f32cx8_load(ggml_fp16_t *x)",
+      "__avx_f32cx8_load(const ggml_fp16_t *x)"
+    ],
+    [
+      "__avx_repeat_f32cx8_load(ggml_fp16_t *x)",
+      "__avx_repeat_f32cx8_load(const ggml_fp16_t *x)"
+    ],
+    [
+      "__avx_rearranged_f32cx8_load(ggml_fp16_t *x,",
+      "__avx_rearranged_f32cx8_load(const ggml_fp16_t *x,"
+    ]
+  ],
+  "status": "REVIEW_ONLY_NOT_APPLIED_TRUST_BOUNDARY_CHANGE_HOLD",
+  "upstream_commit": "0978a6e9022fb9bd6874b86154ee304e81929b9f",
+  "upstream_fix_verified": false,
+  "upstream_tree": "5e472b707005dec79feedd0942c3814fb88b9a6d"
+}
