@@ -134,9 +134,64 @@ class ActivationTests(unittest.TestCase):
         plan=self.approved()
         with patch.object(a.time,'time',return_value=time.time()+121):
             with self.assertRaisesRegex(ValueError,'EXPIRED'):self.run_phase(plan,'smoke')
+    def namespace_created(self):
+        return json.loads((self.job/'namespace-result.json').read_text())['created_at']
+    def test_namespace_qualification_boundaries_preserve_original_start_timestamp(self):
+        plan=self.qualified();created=self.namespace_created();before=(self.job/'namespace-result.json').read_bytes()
+        self.assertEqual(plan['qualification_lifetime_seconds'],600)
+        for seconds in (120.001,599.999,600):
+            with self.subTest(age=seconds),patch.object(a.time,'time',return_value=created+seconds):
+                a.load_receipt(plan,'namespace',self.fixture.binding)
+        self.assertEqual(before,(self.job/'namespace-result.json').read_bytes())
+        for seconds in (600.001,-.001):
+            with self.subTest(age=seconds),patch.object(a.time,'time',return_value=created+seconds):
+                with self.assertRaisesRegex(ValueError,'QUALIFICATION_OR_PHASE_RECEIPT_EXPIRED'):a.load_receipt(plan,'namespace',self.fixture.binding)
+    def test_namespace_older_than_120_accepts_fresh_smoke_approval_and_guard(self):
+        plan=self.qualified();created=self.namespace_created()
+        with patch.object(a.time,'time',return_value=created+599):
+            a.approve(plan,'smoke','fresh separate approval',authorize_native=True)
+            value=self.run_phase(plan,'smoke')
+        self.assertEqual(value['operation'],'PASS');self.assertEqual(self.namespace_created(),created)
+    def test_old_120_policy_plan_is_rejected(self):
+        plan=self.prepare();plan['qualification_lifetime_seconds']=120
+        with self.assertRaisesRegex(ValueError,'RUNTIME_FRESHNESS_DRIFT'):a.revalidate(plan)
+    def test_smoke_approval_older_than_120_expires_inside_valid_namespace(self):
+        plan=self.approved();approval=json.loads((self.job/'smoke-approval.json').read_text())
+        with patch.object(a.time,'time',return_value=approval['created_at']+120.001):
+            a.load_receipt(plan,'namespace',self.fixture.binding)
+            with self.assertRaisesRegex(ValueError,'APPROVAL_EXPIRED'):self.run_phase(plan,'smoke')
+        self.assertFalse((self.job/'smoke-attempt.json').exists())
+    def test_smoke_guard_namespace_expiry_after_600_with_fresh_approval(self):
+        plan=self.qualified();created=self.namespace_created()
+        def expire(argv,root,group,check):
+            with patch.object(a.time,'time',return_value=created+600.001):check()
+            raise AssertionError('Expired qualification must refuse')
+        with patch.object(a.time,'time',return_value=created+599):
+            a.approve(plan,'smoke','fresh approval',authorize_native=True)
+            with patch.object(a,'capture',side_effect=expire):value=a.execute(plan,'smoke',expected_plan_sha=a.host.digest(plan),owner_execute=True)
+        self.assertEqual(value['operation'],'FAIL');self.assertEqual(value['reason'],'QUALIFICATION_EXPIRED_DURING_SMOKE')
+    def test_smoke_guard_approval_expiry_unchanged_inside_600(self):
+        plan=self.approved();approval=json.loads((self.job/'smoke-approval.json').read_text())
+        def expire(argv,root,group,check):
+            with patch.object(a.time,'time',return_value=approval['created_at']+120.001):check()
+            raise AssertionError('Expired approval must refuse')
+        with patch.object(a,'capture',side_effect=expire):value=a.execute(plan,'smoke',expected_plan_sha=a.host.digest(plan),owner_execute=True)
+        self.assertEqual(value['operation'],'FAIL');self.assertEqual(value['reason'],'APPROVAL_EXPIRED_DURING_SMOKE')
+    def test_other_phase_receipt_validity_stays_120(self):
+        plan=self.approved();self.run_phase(plan,'smoke');record=json.loads((self.job/'smoke-result.json').read_text())
+        with patch.object(a.time,'time',return_value=record['created_at']+120.001):
+            with self.assertRaisesRegex(ValueError,'QUALIFICATION_OR_PHASE_RECEIPT_EXPIRED'):a.load_receipt(plan,'smoke',self.fixture.binding)
+    def test_restarted_host_or_stale_observer_refuses_older_qualification(self):
+        plan=self.qualified();created=self.namespace_created()
+        with patch.object(a.time,'time',return_value=created+200):
+            with patch.object(a.build,'health',return_value={'host_supervision':{'binding':{'restarted':'observer-or-host'}}}):
+                with self.assertRaisesRegex(ValueError,'PHASE_RECEIPT_SCOPE'):a.approve(plan,'smoke','review',authorize_native=True)
+            with patch.object(a.build,'health',side_effect=ValueError('HOST_HEARTBEAT_STALE_OR_RESUMED')):
+                with self.assertRaisesRegex(ValueError,'HEARTBEAT_STALE'):a.approve(plan,'smoke','review',authorize_native=True)
+        self.assertFalse((self.job/'smoke-approval.json').exists())
     def test_stale_foreign_or_missing_qualification_refuses(self):
         plan=self.qualified();path=self.job/'namespace-result.json';original=path.read_text()
-        for key,value in (('created_at',time.time()-121),('binding',{'foreign':'session'}),('operation','FAIL')):
+        for key,value in (('created_at',time.time()-601),('binding',{'foreign':'session'}),('operation','FAIL')):
             v=json.loads(original);v[key]=value;path.write_text(json.dumps(v))
             with self.subTest(key=key),self.assertRaises(ValueError):a.approve(plan,'smoke','review',authorize_native=True)
     def test_missing_measurement_refuses(self):

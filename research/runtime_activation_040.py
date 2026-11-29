@@ -28,6 +28,7 @@ LIMITS=dict(old.LIMITS)
 GATES=dict(old.GATES)
 RESULT_SHA='bbd963f9a5ef02407a25003f2dfaebb6d56b64edd38ccfae707cb7bbfc8449a2'
 PLAN_FILE_SHA='792b55448b6aa6f03cfdcef2d1a816b01e25ff575791917ae8d7b4a6f99c7aaa'
+QUALIFICATION_SECONDS=600
 PHASES=('namespace','smoke','tokenization','first-response')
 BLOCKER='PINNED_CLI_EMBEDDED_HTTP_CHAT_AND_TOKEN_STOP_ADAPTER_HOLD'
 ROOT=Path(__file__).resolve().parent
@@ -108,7 +109,7 @@ def prepare(build_job,model,job,host_directory,review_ref,*,accept_local_build=F
           'publisher_license_reference_accepted':accept_publisher is True,'review_ref':review_ref,'reproducible_build_claim':False},
           'probe_tools':probe_tools(snapshot),'tool_identities':tool_identities(snapshot),'prompt':COMPACT_PROMPT,'schema':COMPACT_SCHEMA,
           'phase_policy':{'namespace':'HARMLESS_TRUSTED_SUBSTITUTE_ONLY','smoke':'LATER_EXPLICIT_OWNER_ONE_SHOT_REQUIRED',
-          'tokenization':BLOCKER,'first-response':BLOCKER},'plan_lifetime_seconds':1800,'qualification_lifetime_seconds':120}
+          'tokenization':BLOCKER,'first-response':BLOCKER},'plan_lifetime_seconds':1800,'qualification_lifetime_seconds':QUALIFICATION_SECONDS}
     capacity=build.memory.snapshot(config['cgroup_parent']);need(capacity['status']=='PASS' and capacity['available_bytes']>=LIMITS['available_ram_min_bytes'],'RAM_HEADROOM_HOLD')
     plan['commands']={phase:phase_argv(plan,phase) for phase in ('namespace','smoke')}
     if not apply:return {'operation':'DRY_RUN','plan':plan,'writes':0,'gates':GATES}
@@ -130,7 +131,7 @@ def revalidate(plan):
     need(plan.get('version')==VERSION and plan.get('state')=='PREPARED_NATIVE_HOLD','RUNTIME_PLAN_VERSION')
     age(plan['created_at'],1800,'RUNTIME_PLAN_EXPIRED')
     need(plan['limits']==LIMITS and plan['gates']==GATES and plan['codes']==codes(),'RUNTIME_CODE_OR_LIMIT_DRIFT')
-    need(plan['plan_lifetime_seconds']==1800 and plan['qualification_lifetime_seconds']==120,'RUNTIME_FRESHNESS_DRIFT')
+    need(plan['plan_lifetime_seconds']==1800 and plan['qualification_lifetime_seconds']==QUALIFICATION_SECONDS,'RUNTIME_FRESHNESS_DRIFT')
     need(plan['phase_policy']=={'namespace':'HARMLESS_TRUSTED_SUBSTITUTE_ONLY','smoke':'LATER_EXPLICIT_OWNER_ONE_SHOT_REQUIRED','tokenization':BLOCKER,'first-response':BLOCKER},'RUNTIME_PHASE_POLICY_DRIFT')
     saved=plan['snapshot'];current=old.inspect_inputs(saved['build_job'],saved['model_path'],RESULT_SHA)
     need(current==saved and current['build_plan_file']['sha256']==PLAN_FILE_SHA,'RUNTIME_BYTES_OR_BUILD_DRIFT')
@@ -263,7 +264,7 @@ def load_receipt(plan,phase,binding):
     root=Path(plan['job']);value,_=old.read_record(root/(phase+'-result.json'))
     need(value.get('version')==VERSION and value.get('phase')==phase and value.get('plan_sha256')==host.digest(plan) and value.get('binding')==binding,'PHASE_RECEIPT_SCOPE')
     need(value.get('argv_sha256')==host.digest(phase_argv(plan,phase)),'PRIOR_PHASE_ARGV_MISMATCH')
-    age(value['created_at'],120,'QUALIFICATION_OR_PHASE_RECEIPT_EXPIRED')
+    age(value['created_at'],plan['qualification_lifetime_seconds'] if phase=='namespace' else 120,'QUALIFICATION_OR_PHASE_RECEIPT_EXPIRED')
     need(value.get('operation')=='PASS' and value.get('gates')==GATES,'PRIOR_PHASE_FAILED')
     record=value['measurement']
     need(record.get('measurement_complete') is True and record.get('exit_code')==0 and type(record['exit_code']) is int
@@ -318,7 +319,7 @@ def execute(plan,phase,*,expected_plan_sha,owner_execute=False):
         def phase_guard():
             guard(plan,binding)
             if phase=='smoke':
-                age(qualified['created_at'],120,'QUALIFICATION_EXPIRED_DURING_SMOKE')
+                age(qualified['created_at'],plan['qualification_lifetime_seconds'],'QUALIFICATION_EXPIRED_DURING_SMOKE')
                 need(time.time()<approval['expires_at'],'APPROVAL_EXPIRED_DURING_SMOKE')
         try:
             if phase=='namespace':
