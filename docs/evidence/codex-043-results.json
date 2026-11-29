@@ -1,0 +1,59 @@
+{
+  "assignment": "CODEX043",
+  "baseline": "d588a9f06c13e3ba482e1148364c01a752175333",
+  "native_execution_count": 0,
+  "target_abi_verified": false,
+  "native_enabled": false,
+  "verification": [
+    {
+      "command": "python -B -m unittest discover -s tests -p test_ffi_bridge_043.py",
+      "tests": 48,
+      "seconds": 1.538,
+      "result": "PASS",
+      "log_sha256": "470a2674b9aa592f7f71515ace60f8a948844538d6e84e54473d158cd4fd9d52"
+    },
+    {
+      "command": "python -B -m unittest discover -s tests",
+      "tests": 1085,
+      "seconds": 24.544,
+      "result": "PASS",
+      "log_sha256": "bebc05bd620b77e88ccbb6eacc920e6b55e677e232fc2239f64da858b157b58e"
+    },
+    {
+      "command": "/usr/bin/python3.13 -B -m unittest discover -s tests",
+      "tests": 1085,
+      "seconds": 21.348,
+      "result": "PASS",
+      "log_sha256": "1384ead5c19a33cfcb0678d1b656e50a720d2080c0a597a32bf2e305254f2855"
+    },
+    {
+      "command": "node tests/test_paper_029.cjs",
+      "checks": 26,
+      "result": "PASS"
+    },
+    {
+      "command": "node tests/test_restore_030.cjs",
+      "checks": 14,
+      "result": "PASS"
+    },
+    {
+      "command": "node tests/test_market_031.cjs",
+      "groups": 8,
+      "result": "PASS"
+    },
+    {
+      "command": "python -B -m research.ffi_043.control demo",
+      "result": "CONCRETE_MARSHALLING_SYNTHETIC_PASS",
+      "ctypes_imported": false,
+      "native_execution_count": 0
+    }
+  ],
+  "warnings": [
+    "Python3.13 full regression: ResourceWarning unclosed sqlite3.Connection in inherited suite; tests pass."
+  ],
+  "evidence_gaps": [
+    "Private owner evidence bytes unavailable; exact file/libffi closure remains unverified pending pinned passive extraction.",
+    "No genuine FFI, library, callback executable-memory, compiled ABI, tokenization, inference or target containment qualification.",
+    "Native dispatch/receipt production remains hard-disabled and requires separate reviewed implementation/authorization."
+  ]
+}
