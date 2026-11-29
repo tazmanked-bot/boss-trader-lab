@@ -1,0 +1,85 @@
+{
+  "abi_layout_evidence": "SOURCE_DERIVED_SYSV_PROFILE_NOT_TARGET_MEASURED",
+  "additional_passive_symbols": [
+    "ggml_backend_reg_count",
+    "ggml_backend_reg_get",
+    "ggml_backend_reg_name",
+    "ggml_backend_dev_count",
+    "ggml_backend_dev_get",
+    "ggml_backend_dev_type",
+    "llama_n_ctx",
+    "llama_n_batch",
+    "llama_n_ubatch"
+  ],
+  "assignment": "CODEX 042",
+  "baseline_commit": "c90fabaf286fb4b42169153a1a79671836cc684d",
+  "baseline_pr": 78,
+  "baseline_tree": "4fc8f6c978f0a0569a89d0fb978da90687fb3ae3",
+  "c_compilation": false,
+  "ctypes_imported_by_new_demo": false,
+  "declarations_executed": false,
+  "file_sha256": {
+    "docs/BOSS-TRADER-DIRECT-CAPI-WORKER-042.md": "02649d62dba89e2210e929462bcec66f7b79df547ac68bf483335224e37407a9",
+    "docs/evidence/direct-capi-042-cloud-passive.json": "6935e75fc781ab25c8b1b8f9ee3ec218f16a4bf0d3db8ff3567a2132ecb4d8ae",
+    "docs/evidence/direct-capi-042-synthetic.json": "10426ca0f057befb65e19945f6e43e971d0624ecb3b56343953bbc03c647696b",
+    "research/abi_042/__init__.py": "86e7a9eb3ec540bf27494ff36bfc7c56ac2c5565e7f1e4da337342cab85a32bf",
+    "research/abi_042/definitions.py": "c98c4fbb9c4487c75187400f60613563e76aa454367e57f8a4af823ebe8c55fc",
+    "research/abi_042/passive.py": "10dc9338cff155b7d5aff24e1bdf25fceabf750a0db3e0872bba2f134745fbe7",
+    "research/abi_042/source-abi.json": "b793a623326d606fbeaccf1d949d8bd751cac7c0699ea7e10910f482d2e5ec79",
+    "research/abi_042/worker.py": "f77fec2ca67d4789c3d867003e46ace067d7fb52b6829f21a03e9b67b360787e",
+    "research/direct_capi_042.py": "4325b75dec01615cb391000364f5b229b7f31412e4c4c51d38f53aa23d60256f",
+    "tests/test_direct_capi_042.py": "a73e7fd6fbc335f5e4afba143b2e03ac4faea9108b18e70394f897686292e0c8"
+  },
+  "focused": {
+    "passed": 49,
+    "seconds": 0.167
+  },
+  "full": [
+    {
+      "passed": 1037,
+      "python": "3.12.14",
+      "seconds": 22.652,
+      "sqlite_resource_warnings": 0
+    },
+    {
+      "passed": 1037,
+      "python": "3.13.5",
+      "seconds": 21.082,
+      "sqlite_resource_warnings": 10
+    }
+  ],
+  "gates": {
+    "AEP_Gate_B": "HOLD",
+    "buy_authorization": "NONE",
+    "inference": "HOLD",
+    "native_runtime": "HOLD",
+    "tokenization": "HOLD"
+  },
+  "issue": 79,
+  "native_execution_count": 0,
+  "node_passed_groups": [
+    26,
+    14,
+    8
+  ],
+  "owner_symbol_source": "Issue79 owner-reported defined GLOBAL FUNC exports",
+  "predicted_sizes": {
+    "Batch": 56,
+    "ChainParams": 1,
+    "ContextParams": 168,
+    "ModelParams": 80,
+    "SamplerSeqConfig": 16,
+    "TensorBuftOverride": 16
+  },
+  "remaining_gaps": [
+    "Target compiled C ABI/layout and by-value handling",
+    "System Python3.13/_ctypes/libffi and additional passive exports",
+    "Exact file-only worker import/dependency/alias closure",
+    "Callback trampolines and changed namespace/resource/fatal-exit qualification",
+    "Fresh host/observer and independent one-shot approvals",
+    "Real vocab-only and inference performance/count/cleanup evidence",
+    "Physical hardware uncertainty"
+  ],
+  "scope": "SOURCE_DERIVED_ABI_AND_PURE_FAKE_API_WORKER_NATIVE_DISABLED",
+  "target_model_loads": 0
+}

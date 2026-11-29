@@ -1,0 +1,120 @@
+{
+  "borrowed_batch_free_calls": 0,
+  "explicit_accept_calls": 0,
+  "first_response": {
+    "abi_sha256": "55d8174a15c16f0b2b2f9bb46734d3a92f41f46c9309789e9a9487fff55cebd1",
+    "ids": [
+      10,
+      11,
+      12
+    ],
+    "mode": "FAKE_ABI_ONLY_NOT_NATIVE",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "native_execution_count": 0,
+    "output": {
+      "authority": "NONE",
+      "status": "RESEARCH_ONLY"
+    },
+    "prompt_sha256": "9e93c0f9162cda4e512c2fb5935e5477ceefc4bd3382aee1aae1d7f152e00209",
+    "reported_generated_tokens": 3,
+    "reported_prompt_tokens": 3,
+    "sampled_ids": [
+      20,
+      21,
+      99
+    ],
+    "stop_type": "eog",
+    "target_abi_verified": false,
+    "truncated": false
+  },
+  "gates": {
+    "AEP_Gate_B": "HOLD",
+    "buy_authorization": "NONE",
+    "inference": "HOLD",
+    "native_runtime": "HOLD",
+    "tokenization": "HOLD"
+  },
+  "model_loaded": false,
+  "native_execution_count": 0,
+  "operation": "FAKE_C_API_LIFECYCLE_PASS",
+  "phase_call_names": {
+    "first-response": [
+      "ggml_backend_reg_count",
+      "ggml_backend_reg_get",
+      "ggml_backend_reg_name",
+      "ggml_backend_dev_count",
+      "ggml_backend_dev_get",
+      "ggml_backend_dev_type",
+      "llama_backend_init",
+      "llama_model_default_params",
+      "llama_model_load_from_file",
+      "llama_model_get_vocab",
+      "llama_vocab_n_tokens",
+      "llama_tokenize",
+      "llama_context_default_params",
+      "llama_init_from_model",
+      "llama_set_abort_callback",
+      "llama_n_ctx",
+      "llama_n_batch",
+      "llama_n_ubatch",
+      "llama_sampler_chain_default_params",
+      "llama_sampler_chain_init",
+      "llama_sampler_init_grammar",
+      "llama_sampler_chain_add",
+      "llama_sampler_init_greedy",
+      "llama_sampler_chain_add",
+      "llama_batch_get_one",
+      "llama_decode",
+      "llama_sampler_sample",
+      "llama_vocab_is_eog",
+      "llama_token_to_piece",
+      "llama_batch_get_one",
+      "llama_decode",
+      "llama_sampler_sample",
+      "llama_vocab_is_eog",
+      "llama_token_to_piece",
+      "llama_batch_get_one",
+      "llama_decode",
+      "llama_sampler_sample",
+      "llama_vocab_is_eog",
+      "llama_sampler_free",
+      "llama_free",
+      "llama_model_free",
+      "llama_backend_free"
+    ],
+    "tokenization": [
+      "ggml_backend_reg_count",
+      "ggml_backend_reg_get",
+      "ggml_backend_reg_name",
+      "ggml_backend_dev_count",
+      "ggml_backend_dev_get",
+      "ggml_backend_dev_type",
+      "llama_backend_init",
+      "llama_model_default_params",
+      "llama_model_load_from_file",
+      "llama_model_get_vocab",
+      "llama_vocab_n_tokens",
+      "llama_tokenize",
+      "llama_model_free",
+      "llama_backend_free"
+    ]
+  },
+  "sample_accept_count": 3,
+  "sampled_count_includes_eog": true,
+  "target_abi_verified": false,
+  "tokenization": {
+    "abi_sha256": "55d8174a15c16f0b2b2f9bb46734d3a92f41f46c9309789e9a9487fff55cebd1",
+    "ids": [
+      10,
+      11,
+      12
+    ],
+    "mode": "FAKE_ABI_ONLY_NOT_NATIVE",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "native_execution_count": 0,
+    "prompt_sha256": "9e93c0f9162cda4e512c2fb5935e5477ceefc4bd3382aee1aae1d7f152e00209",
+    "reported_generated_tokens": 0,
+    "reported_prompt_tokens": 3,
+    "target_abi_verified": false
+  }
+}
