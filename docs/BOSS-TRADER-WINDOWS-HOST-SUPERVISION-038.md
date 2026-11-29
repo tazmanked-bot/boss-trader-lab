@@ -338,3 +338,11 @@ The missing performance-CIM class is replaced by native uptime. Use the current
 [hotfix validation sequence](BOSS-TRADER-038-HOTFIX-1.md) before the earlier
 plan/session procedure. The earlier test counts and evidence describe the original
 reviewed head, not the revised Windows implementation.
+
+
+## Hotfix 2: pinned CMake configuration
+
+See [Hotfix 2 source evidence, tests and scoped owner commands](BOSS-TRADER-038-HOTFIX-2.md).
+The consumed first attempt remains preserved. Its approval cannot authorize a retry.
+Windows scripts are unchanged by Hotfix 2; fresh plan/qualification/session approval
+is required for the revised CMake recipe. No actual configure/build is authorized here.

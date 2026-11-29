@@ -533,6 +533,8 @@ def cache_check(job):
     for line in text.splitlines():
         if not line or line.startswith(('#','//')) or '=' not in line or ':' not in line:continue
         key,value=line.split('=',1);values[key.split(':',1)[0]]=value
+    for key in sorted(prep.INAPPLICABLE_FETCHCONTENT_FLAGS):
+        p.need(key not in values,'CACHE_OBSOLETE_FETCHCONTENT_FLAG:'+key)
     for key,value in prep.FLAGS.items():p.need(values.get(key)==value,'CACHE_FLAG_MISMATCH:'+key)
 
 

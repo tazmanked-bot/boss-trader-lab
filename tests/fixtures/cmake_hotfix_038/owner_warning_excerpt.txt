@@ -1,0 +1,15 @@
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+CMake Warning at common/CMakeLists.txt:33 (message):
+  Git repository not found; to enable automatic generation of build info, make sure Git is installed and the project is a Git repository.
+-- ggml commit unknown
+-- Adding CPU backend variant ggml-cpu: -mfma;-mavx;-mavx2
+-- Disabling MTMD_VIDEO because LLAMA_SUBPROCESS is OFF
+-- Configuring done
+-- Generating done
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_UPDATES_DISCONNECTED
+

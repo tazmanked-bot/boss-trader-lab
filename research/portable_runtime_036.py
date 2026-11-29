@@ -28,13 +28,16 @@ LIMITS = {'jobs': 1, 'nice': 10, 'cpu_quota_percent': 100, 'memory_max_bytes': 3
           'swap_max_bytes': 0, 'pids_max': 64, 'wall_seconds': 900, 'cpu_seconds': 600,
           'output_max_bytes': 1024**2, 'disk_free_min_bytes': 8*1024**3,
           'available_ram_min_bytes': 4*1024**3}
+# Pinned CPU profile never includes FetchContent; namespace isolation is independent.
+# Source evidence: docs/BOSS-TRADER-038-HOTFIX-2.md. Do not suppress unused warnings.
+INAPPLICABLE_FETCHCONTENT_FLAGS = frozenset({'FETCHCONTENT_FULLY_DISCONNECTED',
+                                           'FETCHCONTENT_UPDATES_DISCONNECTED'})
 FLAGS = {
     'CMAKE_BUILD_TYPE': 'Release', 'BUILD_SHARED_LIBS': 'ON',
     'CMAKE_BUILD_WITH_INSTALL_RPATH': 'ON', 'CMAKE_BUILD_RPATH_USE_ORIGIN': 'ON',
     'CMAKE_INSTALL_RPATH': '$ORIGIN;$ORIGIN/../lib',
     'CMAKE_INSTALL_RPATH_USE_LINK_PATH': 'OFF', 'CMAKE_SKIP_RPATH': 'OFF',
     'CMAKE_INSTALL_REMOVE_ENVIRONMENT_RPATH': 'ON',
-    'FETCHCONTENT_FULLY_DISCONNECTED': 'ON', 'FETCHCONTENT_UPDATES_DISCONNECTED': 'ON',
     'LLAMA_BUILD_COMMON': 'ON', 'LLAMA_BUILD_TOOLS': 'ON', 'LLAMA_BUILD_SERVER': 'ON',
     'LLAMA_BUILD_TESTS': 'OFF', 'LLAMA_BUILD_EXAMPLES': 'OFF', 'LLAMA_BUILD_APP': 'OFF',
     'LLAMA_BUILD_UI': 'OFF', 'LLAMA_USE_PREBUILT_UI': 'OFF', 'LLAMA_CONNECT': 'OFF',
