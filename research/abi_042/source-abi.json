@@ -1,0 +1,791 @@
+{
+  "additional_passive_exports_required": [
+    "ggml_backend_dev_count",
+    "ggml_backend_dev_get",
+    "ggml_backend_dev_type",
+    "ggml_backend_reg_count",
+    "ggml_backend_reg_get",
+    "ggml_backend_reg_name",
+    "llama_n_batch",
+    "llama_n_ctx",
+    "llama_n_ubatch"
+  ],
+  "callbacks": {
+    "abort": [
+      "bool",
+      [
+        "ptr"
+      ]
+    ],
+    "eval": [
+      "bool",
+      [
+        "ptr",
+        "bool",
+        "ptr"
+      ]
+    ],
+    "progress": [
+      "bool",
+      [
+        "float",
+        "ptr"
+      ]
+    ]
+  },
+  "header_blobs": {
+    "ggml/include/ggml-backend.h": "afb86338aac80da7c663b23bb5faf585f61a46b8",
+    "ggml/include/ggml.h": "3ed4181408fbc6d409a470e1a8ee9b4db379daea",
+    "include/llama.h": "3877b69e2d1e8559e4614ba61a7dcc0e4dc2343e"
+  },
+  "layouts": {
+    "Batch": {
+      "alignment": 8,
+      "fields": [
+        {
+          "name": "n_tokens",
+          "offset": 0,
+          "padding_before": 0,
+          "size": 4,
+          "type": "i32"
+        },
+        {
+          "name": "token",
+          "offset": 8,
+          "padding_before": 4,
+          "size": 8,
+          "type": "i32p"
+        },
+        {
+          "name": "embd",
+          "offset": 16,
+          "padding_before": 0,
+          "size": 8,
+          "type": "floatp"
+        },
+        {
+          "name": "pos",
+          "offset": 24,
+          "padding_before": 0,
+          "size": 8,
+          "type": "i32p"
+        },
+        {
+          "name": "n_seq_id",
+          "offset": 32,
+          "padding_before": 0,
+          "size": 8,
+          "type": "i32p"
+        },
+        {
+          "name": "seq_id",
+          "offset": 40,
+          "padding_before": 0,
+          "size": 8,
+          "type": "i32pp"
+        },
+        {
+          "name": "logits",
+          "offset": 48,
+          "padding_before": 0,
+          "size": 8,
+          "type": "i8p"
+        }
+      ],
+      "size": 56,
+      "tail_padding": 0
+    },
+    "ChainParams": {
+      "alignment": 1,
+      "fields": [
+        {
+          "name": "no_perf",
+          "offset": 0,
+          "padding_before": 0,
+          "size": 1,
+          "type": "bool"
+        }
+      ],
+      "size": 1,
+      "tail_padding": 0
+    },
+    "ContextParams": {
+      "alignment": 8,
+      "fields": [
+        {
+          "name": "n_ctx",
+          "offset": 0,
+          "padding_before": 0,
+          "size": 4,
+          "type": "u32"
+        },
+        {
+          "name": "n_batch",
+          "offset": 4,
+          "padding_before": 0,
+          "size": 4,
+          "type": "u32"
+        },
+        {
+          "name": "n_ubatch",
+          "offset": 8,
+          "padding_before": 0,
+          "size": 4,
+          "type": "u32"
+        },
+        {
+          "name": "n_seq_max",
+          "offset": 12,
+          "padding_before": 0,
+          "size": 4,
+          "type": "u32"
+        },
+        {
+          "name": "n_rs_seq",
+          "offset": 16,
+          "padding_before": 0,
+          "size": 4,
+          "type": "u32"
+        },
+        {
+          "name": "n_outputs_max",
+          "offset": 20,
+          "padding_before": 0,
+          "size": 4,
+          "type": "u32"
+        },
+        {
+          "name": "n_outputs_max_per_seq",
+          "offset": 24,
+          "padding_before": 0,
+          "size": 4,
+          "type": "u32"
+        },
+        {
+          "name": "n_threads",
+          "offset": 28,
+          "padding_before": 0,
+          "size": 4,
+          "type": "i32"
+        },
+        {
+          "name": "n_threads_batch",
+          "offset": 32,
+          "padding_before": 0,
+          "size": 4,
+          "type": "i32"
+        },
+        {
+          "name": "ctx_type",
+          "offset": 36,
+          "padding_before": 0,
+          "size": 4,
+          "type": "enum"
+        },
+        {
+          "name": "rope_scaling_type",
+          "offset": 40,
+          "padding_before": 0,
+          "size": 4,
+          "type": "enum"
+        },
+        {
+          "name": "pooling_type",
+          "offset": 44,
+          "padding_before": 0,
+          "size": 4,
+          "type": "enum"
+        },
+        {
+          "name": "attention_type",
+          "offset": 48,
+          "padding_before": 0,
+          "size": 4,
+          "type": "enum"
+        },
+        {
+          "name": "flash_attn_type",
+          "offset": 52,
+          "padding_before": 0,
+          "size": 4,
+          "type": "enum"
+        },
+        {
+          "name": "rope_freq_base",
+          "offset": 56,
+          "padding_before": 0,
+          "size": 4,
+          "type": "float"
+        },
+        {
+          "name": "rope_freq_scale",
+          "offset": 60,
+          "padding_before": 0,
+          "size": 4,
+          "type": "float"
+        },
+        {
+          "name": "yarn_ext_factor",
+          "offset": 64,
+          "padding_before": 0,
+          "size": 4,
+          "type": "float"
+        },
+        {
+          "name": "yarn_attn_factor",
+          "offset": 68,
+          "padding_before": 0,
+          "size": 4,
+          "type": "float"
+        },
+        {
+          "name": "yarn_beta_fast",
+          "offset": 72,
+          "padding_before": 0,
+          "size": 4,
+          "type": "float"
+        },
+        {
+          "name": "yarn_beta_slow",
+          "offset": 76,
+          "padding_before": 0,
+          "size": 4,
+          "type": "float"
+        },
+        {
+          "name": "yarn_orig_ctx",
+          "offset": 80,
+          "padding_before": 0,
+          "size": 4,
+          "type": "u32"
+        },
+        {
+          "name": "defrag_thold",
+          "offset": 84,
+          "padding_before": 0,
+          "size": 4,
+          "type": "float"
+        },
+        {
+          "name": "cb_eval",
+          "offset": 88,
+          "padding_before": 0,
+          "size": 8,
+          "type": "eval"
+        },
+        {
+          "name": "cb_eval_user_data",
+          "offset": 96,
+          "padding_before": 0,
+          "size": 8,
+          "type": "ptr"
+        },
+        {
+          "name": "type_k",
+          "offset": 104,
+          "padding_before": 0,
+          "size": 4,
+          "type": "enum"
+        },
+        {
+          "name": "type_v",
+          "offset": 108,
+          "padding_before": 0,
+          "size": 4,
+          "type": "enum"
+        },
+        {
+          "name": "moe_cache_size",
+          "offset": 112,
+          "padding_before": 0,
+          "size": 8,
+          "type": "size"
+        },
+        {
+          "name": "abort_callback",
+          "offset": 120,
+          "padding_before": 0,
+          "size": 8,
+          "type": "abort"
+        },
+        {
+          "name": "abort_callback_data",
+          "offset": 128,
+          "padding_before": 0,
+          "size": 8,
+          "type": "ptr"
+        },
+        {
+          "name": "embeddings",
+          "offset": 136,
+          "padding_before": 0,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "offload_kqv",
+          "offset": 137,
+          "padding_before": 0,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "no_perf",
+          "offset": 138,
+          "padding_before": 0,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "op_offload",
+          "offset": 139,
+          "padding_before": 0,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "swa_full",
+          "offset": 140,
+          "padding_before": 0,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "kv_unified",
+          "offset": 141,
+          "padding_before": 0,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "samplers",
+          "offset": 144,
+          "padding_before": 2,
+          "size": 8,
+          "type": "ptr"
+        },
+        {
+          "name": "n_samplers",
+          "offset": 152,
+          "padding_before": 0,
+          "size": 8,
+          "type": "size"
+        },
+        {
+          "name": "ctx_other",
+          "offset": 160,
+          "padding_before": 0,
+          "size": 8,
+          "type": "ptr"
+        }
+      ],
+      "size": 168,
+      "tail_padding": 0
+    },
+    "ModelParams": {
+      "alignment": 8,
+      "fields": [
+        {
+          "name": "devices",
+          "offset": 0,
+          "padding_before": 0,
+          "size": 8,
+          "type": "ptrptr"
+        },
+        {
+          "name": "tensor_buft_overrides",
+          "offset": 8,
+          "padding_before": 0,
+          "size": 8,
+          "type": "ptr"
+        },
+        {
+          "name": "n_gpu_layers",
+          "offset": 16,
+          "padding_before": 0,
+          "size": 4,
+          "type": "i32"
+        },
+        {
+          "name": "split_mode",
+          "offset": 20,
+          "padding_before": 0,
+          "size": 4,
+          "type": "enum"
+        },
+        {
+          "name": "load_mode",
+          "offset": 24,
+          "padding_before": 0,
+          "size": 4,
+          "type": "enum"
+        },
+        {
+          "name": "lazy_mode",
+          "offset": 28,
+          "padding_before": 0,
+          "size": 4,
+          "type": "enum"
+        },
+        {
+          "name": "main_gpu",
+          "offset": 32,
+          "padding_before": 0,
+          "size": 4,
+          "type": "i32"
+        },
+        {
+          "name": "tensor_split",
+          "offset": 40,
+          "padding_before": 4,
+          "size": 8,
+          "type": "floatp"
+        },
+        {
+          "name": "progress_callback",
+          "offset": 48,
+          "padding_before": 0,
+          "size": 8,
+          "type": "progress"
+        },
+        {
+          "name": "progress_callback_user_data",
+          "offset": 56,
+          "padding_before": 0,
+          "size": 8,
+          "type": "ptr"
+        },
+        {
+          "name": "kv_overrides",
+          "offset": 64,
+          "padding_before": 0,
+          "size": 8,
+          "type": "ptr"
+        },
+        {
+          "name": "vocab_only",
+          "offset": 72,
+          "padding_before": 0,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "check_tensors",
+          "offset": 73,
+          "padding_before": 0,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "use_extra_bufts",
+          "offset": 74,
+          "padding_before": 0,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "no_host",
+          "offset": 75,
+          "padding_before": 0,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "no_alloc",
+          "offset": 76,
+          "padding_before": 0,
+          "size": 1,
+          "type": "bool"
+        },
+        {
+          "name": "load_mtp",
+          "offset": 77,
+          "padding_before": 0,
+          "size": 1,
+          "type": "bool"
+        }
+      ],
+      "size": 80,
+      "tail_padding": 2
+    },
+    "SamplerSeqConfig": {
+      "alignment": 8,
+      "fields": [
+        {
+          "name": "seq_id",
+          "offset": 0,
+          "padding_before": 0,
+          "size": 4,
+          "type": "i32"
+        },
+        {
+          "name": "sampler",
+          "offset": 8,
+          "padding_before": 4,
+          "size": 8,
+          "type": "ptr"
+        }
+      ],
+      "size": 16,
+      "tail_padding": 0
+    },
+    "TensorBuftOverride": {
+      "alignment": 8,
+      "fields": [
+        {
+          "name": "pattern",
+          "offset": 0,
+          "padding_before": 0,
+          "size": 8,
+          "type": "charp"
+        },
+        {
+          "name": "buft",
+          "offset": 8,
+          "padding_before": 0,
+          "size": 8,
+          "type": "ptr"
+        }
+      ],
+      "size": 16,
+      "tail_padding": 0
+    }
+  },
+  "library_sha256": "e452a9e7d4095775d767c02bab54bb48ac30384ce093c68cf130d8473b5de40b",
+  "native_call_abi": "HOLD_NOT_TARGET_MEASURED",
+  "profile": {
+    "bool_bytes": 1,
+    "enum_bytes": 4,
+    "float_bytes": 4,
+    "int32_bytes": 4,
+    "name": "x86_64-sysv-lp64-source-derived",
+    "packing": "native-no-pack",
+    "pointer_bytes": 8,
+    "size_t_bytes": 8,
+    "target_measured": false
+  },
+  "signatures": {
+    "ggml_backend_dev_count": [
+      "size",
+      []
+    ],
+    "ggml_backend_dev_get": [
+      "ptr",
+      [
+        "size"
+      ]
+    ],
+    "ggml_backend_dev_type": [
+      "enum",
+      [
+        "ptr"
+      ]
+    ],
+    "ggml_backend_reg_count": [
+      "size",
+      []
+    ],
+    "ggml_backend_reg_get": [
+      "ptr",
+      [
+        "size"
+      ]
+    ],
+    "ggml_backend_reg_name": [
+      "charp",
+      [
+        "ptr"
+      ]
+    ],
+    "llama_backend_free": [
+      "void",
+      []
+    ],
+    "llama_backend_init": [
+      "void",
+      []
+    ],
+    "llama_batch_free": [
+      "void",
+      [
+        "Batch"
+      ]
+    ],
+    "llama_batch_get_one": [
+      "Batch",
+      [
+        "i32p",
+        "i32"
+      ]
+    ],
+    "llama_batch_init": [
+      "Batch",
+      [
+        "i32",
+        "i32",
+        "i32"
+      ]
+    ],
+    "llama_context_default_params": [
+      "ContextParams",
+      []
+    ],
+    "llama_decode": [
+      "i32",
+      [
+        "ptr",
+        "Batch"
+      ]
+    ],
+    "llama_free": [
+      "void",
+      [
+        "ptr"
+      ]
+    ],
+    "llama_init_from_model": [
+      "ptr",
+      [
+        "ptr",
+        "ContextParams"
+      ]
+    ],
+    "llama_model_default_params": [
+      "ModelParams",
+      []
+    ],
+    "llama_model_free": [
+      "void",
+      [
+        "ptr"
+      ]
+    ],
+    "llama_model_get_vocab": [
+      "ptr",
+      [
+        "ptr"
+      ]
+    ],
+    "llama_model_load_from_file": [
+      "ptr",
+      [
+        "charp",
+        "ModelParams"
+      ]
+    ],
+    "llama_n_batch": [
+      "u32",
+      [
+        "ptr"
+      ]
+    ],
+    "llama_n_ctx": [
+      "u32",
+      [
+        "ptr"
+      ]
+    ],
+    "llama_n_ubatch": [
+      "u32",
+      [
+        "ptr"
+      ]
+    ],
+    "llama_sampler_accept": [
+      "void",
+      [
+        "ptr",
+        "i32"
+      ]
+    ],
+    "llama_sampler_chain_add": [
+      "void",
+      [
+        "ptr",
+        "ptr"
+      ]
+    ],
+    "llama_sampler_chain_default_params": [
+      "ChainParams",
+      []
+    ],
+    "llama_sampler_chain_init": [
+      "ptr",
+      [
+        "ChainParams"
+      ]
+    ],
+    "llama_sampler_free": [
+      "void",
+      [
+        "ptr"
+      ]
+    ],
+    "llama_sampler_init_grammar": [
+      "ptr",
+      [
+        "ptr",
+        "charp",
+        "charp"
+      ]
+    ],
+    "llama_sampler_init_greedy": [
+      "ptr",
+      []
+    ],
+    "llama_sampler_sample": [
+      "i32",
+      [
+        "ptr",
+        "ptr",
+        "i32"
+      ]
+    ],
+    "llama_set_abort_callback": [
+      "void",
+      [
+        "ptr",
+        "abort",
+        "ptr"
+      ]
+    ],
+    "llama_token_to_piece": [
+      "i32",
+      [
+        "ptr",
+        "i32",
+        "charbuf",
+        "i32",
+        "i32",
+        "bool"
+      ]
+    ],
+    "llama_tokenize": [
+      "i32",
+      [
+        "ptr",
+        "charp",
+        "i32",
+        "i32p",
+        "i32",
+        "bool",
+        "bool"
+      ]
+    ],
+    "llama_vocab_is_eog": [
+      "bool",
+      [
+        "ptr",
+        "i32"
+      ]
+    ],
+    "llama_vocab_n_tokens": [
+      "i32",
+      [
+        "ptr"
+      ]
+    ]
+  },
+  "source_commit": "0978a6e9022fb9bd6874b86154ee304e81929b9f",
+  "source_tree": "5e472b707005dec79feedd0942c3814fb88b9a6d"
+}
