@@ -1,0 +1,67 @@
+{
+  "assignment": "CODEX044",
+  "baseline": "5704595d2d8937897d78f323e4a9a703640de09c",
+  "actual_stage_a_executions": 0,
+  "target_qualification_performed": false,
+  "native_llama_loaded": false,
+  "verification": [
+    {
+      "command": "python -B -m unittest discover -s tests -p test_stage_a_044.py -v",
+      "tests": 49,
+      "seconds": 0.701,
+      "result": "PASS",
+      "log_sha256": "6960571e970a0478b1e7a6edea7102759fb30f958069bd977677f1fd93be7893"
+    },
+    {
+      "command": "python -B -m unittest discover -s tests",
+      "tests": 1134,
+      "seconds": 24.94,
+      "result": "PASS",
+      "log_sha256": "ee2f34b4bfe26254e0213494920b77a873b63f819804a420a8af26a87ab736a3"
+    },
+    {
+      "command": "/usr/bin/python3.13 -B -m unittest discover -s tests",
+      "tests": 1134,
+      "seconds": 20.966,
+      "result": "PASS",
+      "log_sha256": "3b6a2183553297d28041d937edbeefcb6ec23da6e1c4e5670d38c1f46bfdaee3"
+    },
+    {
+      "command": "node tests/test_paper_029.cjs",
+      "checks": 26,
+      "result": "PASS",
+      "output": "Paper engine: 26 checks passed"
+    },
+    {
+      "command": "node tests/test_restore_030.cjs",
+      "checks": 14,
+      "result": "PASS",
+      "output": "Restore: 14 checks passed (controlled dependencies; not native persistence)"
+    },
+    {
+      "command": "node tests/test_market_031.cjs",
+      "groups": 8,
+      "result": "PASS",
+      "output": "Market UI: 8 groups passed: idle/view no fetch, loading, duplicate, success, stale error, source/numeric refusals, DOM safe-text wiring, demo/paper separation. Controlled dependencies; not native browser evidence."
+    }
+  ],
+  "baseline_check": {
+    "verified": 261,
+    "mismatched": [],
+    "not_local": [
+      "docs/artifacts/dashboard-029-blocked.png",
+      "docs/artifacts/dashboard-029-desktop.png",
+      "docs/artifacts/dashboard-029-empty.png",
+      "docs/artifacts/dashboard-029-phone.png"
+    ]
+  },
+  "warnings": [
+    "Python3.13 full regression: inherited sqlite3 unclosed-connection ResourceWarnings; no failures."
+  ],
+  "unverified": [
+    "Owner-local56-file closure bytes and exact libffi pins",
+    "Actual changed namespace/kernel metrics/host evidence",
+    "Actual FFI/import/callback/layout qualification",
+    "Compiled C ABI and all B/C/D phases"
+  ]
+}
