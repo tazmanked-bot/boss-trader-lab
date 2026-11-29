@@ -1,0 +1,54 @@
+{
+  "ctypes_imported": false,
+  "gates": {
+    "AEP_Gate_B": "HOLD",
+    "buy_authorization": "NONE",
+    "ffi": "HOLD",
+    "inference": "HOLD",
+    "native_loading": "HOLD",
+    "tokenization": "HOLD"
+  },
+  "native_execution_count": 0,
+  "operation": "CONCRETE_MARSHALLING_SYNTHETIC_PASS",
+  "response": {
+    "abi_sha256": "55d8174a15c16f0b2b2f9bb46734d3a92f41f46c9309789e9a9487fff55cebd1",
+    "ids": [
+      10,
+      11,
+      12
+    ],
+    "mode": "SYNTHETIC_CTYPES_BRIDGE_NOT_NATIVE",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "native_execution_count": 0,
+    "output": {
+      "authority": "NONE",
+      "status": "RESEARCH_ONLY"
+    },
+    "prompt_sha256": "9e93c0f9162cda4e512c2fb5935e5477ceefc4bd3382aee1aae1d7f152e00209",
+    "reported_generated_tokens": 3,
+    "reported_prompt_tokens": 3,
+    "sampled_ids": [
+      20,
+      21,
+      99
+    ],
+    "stop_type": "eog",
+    "target_abi_verified": false,
+    "truncated": false
+  },
+  "tokenization": {
+    "abi_sha256": "55d8174a15c16f0b2b2f9bb46734d3a92f41f46c9309789e9a9487fff55cebd1",
+    "ids": [
+      10,
+      11,
+      12
+    ],
+    "mode": "SYNTHETIC_CTYPES_BRIDGE_NOT_NATIVE",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "native_execution_count": 0,
+    "prompt_sha256": "9e93c0f9162cda4e512c2fb5935e5477ceefc4bd3382aee1aae1d7f152e00209",
+    "reported_generated_tokens": 0,
+    "reported_prompt_tokens": 3,
+    "target_abi_verified": false
+  }
+}
