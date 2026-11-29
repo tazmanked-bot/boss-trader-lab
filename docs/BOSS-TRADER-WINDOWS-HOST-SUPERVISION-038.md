@@ -346,3 +346,11 @@ See [Hotfix 2 source evidence, tests and scoped owner commands](BOSS-TRADER-038-
 The consumed first attempt remains preserved. Its approval cannot authorize a retry.
 Windows scripts are unchanged by Hotfix 2; fresh plan/qualification/session approval
 is required for the revised CMake recipe. No actual configure/build is authorized here.
+
+
+## Hotfix 3: pinned x86 compile blocker — HOLD
+
+See [Hotfix 3 source/CPU alternatives and bounded offline regressions](BOSS-TRADER-038-HOTFIX-3.md).
+The second attempt passed configure but failed native CPU compilation. Production
+source/flags remain unchanged: F16C evidence and any derived-export trust change
+require separate review. The consumed Build2 job and stopped supervision remain preserved.

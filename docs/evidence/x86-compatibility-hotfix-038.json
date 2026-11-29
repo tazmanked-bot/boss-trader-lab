@@ -1,0 +1,929 @@
+{
+  "AEP_Gate_B": "HOLD",
+  "GGML_USE_CPU_REPACK_occurrences_in_x86_translation_unit": 0,
+  "active_macro_calls": {
+    "GGML_F32Cx16_REPEAT_LOAD": [
+      {
+        "line": 869,
+        "text": "const __m512 row_scale_f32 = GGML_F32Cx16_REPEAT_LOAD(row_scale_f16);"
+      },
+      {
+        "line": 1077,
+        "text": "const __m512 row_scale_f32 = GGML_F32Cx16_REPEAT_LOAD(row_scale_f16);"
+      }
+    ],
+    "GGML_F32Cx8_LOAD": [
+      {
+        "line": 1177,
+        "text": "col_scale_f32 = GGML_F32Cx8_LOAD(b_ptr[b].d);"
+      },
+      {
+        "line": 1347,
+        "text": "col_scale_f32 = GGML_F32Cx8_LOAD(b_ptr[b].d);"
+      },
+      {
+        "line": 1528,
+        "text": "const __m256 col_dmin_f32 = GGML_F32Cx8_LOAD(b_ptr[b].dmin);"
+      },
+      {
+        "line": 1777,
+        "text": "const __m256 col_dmin_f32 = GGML_F32Cx8_LOAD(b_ptr[b].dmin);"
+      },
+      {
+        "line": 2847,
+        "text": "const __m256 col_scale_f32 = GGML_F32Cx8_LOAD(b_ptr[b].d);"
+      },
+      {
+        "line": 2850,
+        "text": "const __m256 col_dmin_f32 = GGML_F32Cx8_LOAD(b_ptr[b].dmin);"
+      },
+      {
+        "line": 3180,
+        "text": "const __m256 col_scale_f32 = GGML_F32Cx8_LOAD(b_ptr[b].d);"
+      },
+      {
+        "line": 3183,
+        "text": "const __m256 col_dmin_f32 = GGML_F32Cx8_LOAD(b_ptr[b].dmin);"
+      },
+      {
+        "line": 5081,
+        "text": "const __m256 col_scale_f32 = GGML_F32Cx8_LOAD(b_ptr[b].d);"
+      },
+      {
+        "line": 5084,
+        "text": "const __m256 col_dmin_f32 = GGML_F32Cx8_LOAD(b_ptr[b].dmin);"
+      },
+      {
+        "line": 5755,
+        "text": "const __m256 col_scale_f32 = GGML_F32Cx8_LOAD(b_ptr[b].d);"
+      },
+      {
+        "line": 5758,
+        "text": "const __m256 col_dmin_f32 = GGML_F32Cx8_LOAD(b_ptr[b].dmin);"
+      }
+    ],
+    "GGML_F32Cx8_REARRANGE_LOAD": [
+      {
+        "line": 583,
+        "text": "col_scale_f32 = GGML_F32Cx8_REARRANGE_LOAD(b_ptr[b].d, changemask);"
+      },
+      {
+        "line": 1527,
+        "text": "const __m256 col_scale_f32 = GGML_F32Cx8_REARRANGE_LOAD(b_ptr[b].d, deltamask);"
+      },
+      {
+        "line": 1776,
+        "text": "const __m256 col_scale_f32 = GGML_F32Cx8_REARRANGE_LOAD(b_ptr[b].d, deltamask);"
+      }
+    ],
+    "GGML_F32Cx8_REPEAT_LOAD": [
+      {
+        "line": 1258,
+        "text": "const __m256 row_scale_f32 = GGML_F32Cx8_REPEAT_LOAD(a_ptrs[rp][b].d, loadMask);"
+      },
+      {
+        "line": 1429,
+        "text": "const __m256 row_scale_f32 = GGML_F32Cx8_REPEAT_LOAD(a_ptr[b].d, loadMask);"
+      }
+    ],
+    "GGML_F32Cx8x2_LOAD": [
+      {
+        "line": 765,
+        "text": "col_scale_f32 = GGML_F32Cx8x2_LOAD(b_ptr_0[b].d, b_ptr_1[b].d);"
+      },
+      {
+        "line": 976,
+        "text": "col_scale_f32 = GGML_F32Cx8x2_LOAD(b_ptr_0[b].d, b_ptr_1[b].d);"
+      },
+      {
+        "line": 2111,
+        "text": "const __m512 col_scale_f32 = GGML_F32Cx8x2_LOAD(b_ptr_0[b].d, b_ptr_1[b].d);"
+      },
+      {
+        "line": 2114,
+        "text": "const __m512 col_dmin_f32 = GGML_F32Cx8x2_LOAD(b_ptr_0[b].dmin, b_ptr_1[b].dmin);"
+      },
+      {
+        "line": 2474,
+        "text": "const __m512 col_scale_f32 = GGML_F32Cx8x2_LOAD(b_ptr_0[b].d, b_ptr_1[b].d);"
+      },
+      {
+        "line": 2477,
+        "text": "const __m512 col_dmin_f32 = GGML_F32Cx8x2_LOAD(b_ptr_0[b].dmin, b_ptr_1[b].dmin);"
+      },
+      {
+        "line": 3607,
+        "text": "const __m512 col_scale_f32 = GGML_F32Cx8x2_LOAD(b_ptr_0[b].d, b_ptr_1[b].d);"
+      },
+      {
+        "line": 3610,
+        "text": "const __m512 col_dmin_f32 = GGML_F32Cx8x2_LOAD(b_ptr_0[b].dmin, b_ptr_1[b].dmin);"
+      },
+      {
+        "line": 4340,
+        "text": "const __m512 col_scale_f32 = GGML_F32Cx8x2_LOAD(b_ptr_0[b].d, b_ptr_1[b].d);"
+      },
+      {
+        "line": 4343,
+        "text": "const __m512 col_dmin_f32 = GGML_F32Cx8x2_LOAD(b_ptr_0[b].dmin, b_ptr_1[b].dmin);"
+      }
+    ]
+  },
+  "actual_upstream_configure_build": "NOT_RUN",
+  "authorization_comment": "https://github.com/tazmanked-bot/boss-trader-lab/issues/71#issuecomment-7248870527",
+  "baseline": "11f5834591227dea70b3e1f17f9cebb9853b5d5e",
+  "capability": {
+    "F16C_profile": "OFF_UNCHANGED",
+    "guest_f16c": "UNVERIFIED",
+    "guest_xcr0_xmm_ymm": "UNVERIFIED",
+    "host_f16c": "UNVERIFIED",
+    "host_xcr0_xmm_ymm": "UNVERIFIED",
+    "native_autodetection": "OFF_UNCHANGED"
+  },
+  "cmake_files": [
+    {
+      "path": "ggml/src/ggml-cpu/CMakeLists.txt",
+      "sha256": "b69ed1a14063642c47c70b7b4c67177388e02ee3c27d2e7adfde9ed5ba5859bf"
+    },
+    {
+      "path": "ggml/CMakeLists.txt",
+      "sha256": "2c9db8d6ac241e253fa979ee53ba66fc0678aee45f3a262b8f6afc59c86228b5"
+    }
+  ],
+  "const_input_declarations": [
+    {
+      "line": 548,
+      "text": "const block_q8_0 * a_ptr = a_ptr_start + (y * nb);"
+    },
+    {
+      "line": 554,
+      "text": "const block_tx8 * b_ptr = b_ptr_start + (x * b_nb);"
+    },
+    {
+      "line": 673,
+      "text": "const block_q8_0x4 * a_ptrs[4];"
+    },
+    {
+      "line": 683,
+      "text": "const block_tx8 * b_ptr_0 = b_ptr_start + ((x)     * b_nb);"
+    },
+    {
+      "line": 684,
+      "text": "const block_tx8 * b_ptr_1 = b_ptr_start + ((x + 1) * b_nb);"
+    },
+    {
+      "line": 888,
+      "text": "const block_q8_0x4 * a_ptr = a_ptr_start + (y * nb);"
+    },
+    {
+      "line": 893,
+      "text": "const block_tx8 * b_ptr_0 = b_ptr_start + ((x)     * b_nb);"
+    },
+    {
+      "line": 894,
+      "text": "const block_tx8 * b_ptr_1 = b_ptr_start + ((x + 1) * b_nb);"
+    },
+    {
+      "line": 1101,
+      "text": "const block_q8_0x4 * a_ptrs[4];"
+    },
+    {
+      "line": 1111,
+      "text": "const block_tx8 * b_ptr = b_ptr_start + (x * b_nb);"
+    },
+    {
+      "line": 1277,
+      "text": "const block_q8_0x4 * a_ptr = a_ptr_start + (y * nb);"
+    },
+    {
+      "line": 1281,
+      "text": "const block_tx8 * b_ptr = b_ptr_start + (x * b_nb);"
+    },
+    {
+      "line": 1508,
+      "text": "const block_q8_K * a_ptr = a_ptr_start + (y * nb);"
+    },
+    {
+      "line": 1514,
+      "text": "const block_q4_Kx8 * b_ptr = b_ptr_start + (x * b_nb);"
+    },
+    {
+      "line": 1757,
+      "text": "const block_q8_K * a_ptr = a_ptr_start + (y * nb);"
+    },
+    {
+      "line": 1763,
+      "text": "const block_q2_Kx8 * b_ptr = b_ptr_start + (x * b_nb);"
+    },
+    {
+      "line": 2084,
+      "text": "const block_q8_Kx4 * a_ptrs[4];"
+    },
+    {
+      "line": 2094,
+      "text": "const block_q4_Kx8 * b_ptr_0 = b_ptr_start + ((x) * b_nb);"
+    },
+    {
+      "line": 2095,
+      "text": "const block_q4_Kx8 * b_ptr_1 = b_ptr_start + ((x + 1) * b_nb);"
+    },
+    {
+      "line": 2452,
+      "text": "const block_q8_Kx4 * a_ptr = a_ptr_start + (y * nb);"
+    },
+    {
+      "line": 2457,
+      "text": "const block_q4_Kx8 * b_ptr_0 = b_ptr_start + ((x) * b_nb);"
+    },
+    {
+      "line": 2458,
+      "text": "const block_q4_Kx8 * b_ptr_1 = b_ptr_start + ((x + 1) * b_nb);"
+    },
+    {
+      "line": 2820,
+      "text": "const block_q8_Kx4 * a_ptrs[4];"
+    },
+    {
+      "line": 2830,
+      "text": "const block_q4_Kx8 * b_ptr = b_ptr_start + (x * b_nb);"
+    },
+    {
+      "line": 3160,
+      "text": "const block_q8_Kx4 * a_ptr = a_ptr_start + (y * nb);"
+    },
+    {
+      "line": 3164,
+      "text": "const block_q4_Kx8 * b_ptr = b_ptr_start + (x * b_nb);"
+    },
+    {
+      "line": 3581,
+      "text": "const block_q8_Kx4 * a_ptrs[4];"
+    },
+    {
+      "line": 3591,
+      "text": "const block_q2_Kx8 * b_ptr_0 = b_ptr_start + ((x) * b_nb);"
+    },
+    {
+      "line": 3592,
+      "text": "const block_q2_Kx8 * b_ptr_1 = b_ptr_start + ((x + 1) * b_nb);"
+    },
+    {
+      "line": 4319,
+      "text": "const block_q8_Kx4 * a_ptr = a_ptr_start + (y * nb);"
+    },
+    {
+      "line": 4324,
+      "text": "const block_q2_Kx8 * b_ptr_0 = b_ptr_start + ((x) * b_nb);"
+    },
+    {
+      "line": 4325,
+      "text": "const block_q2_Kx8 * b_ptr_1 = b_ptr_start + ((x + 1) * b_nb);"
+    },
+    {
+      "line": 5055,
+      "text": "const block_q8_Kx4 * a_ptrs[4];"
+    },
+    {
+      "line": 5065,
+      "text": "const block_q2_Kx8 * b_ptr = b_ptr_start + (x * b_nb);"
+    },
+    {
+      "line": 5735,
+      "text": "const block_q8_Kx4 * a_ptr = a_ptr_start + (y * nb);"
+    },
+    {
+      "line": 5740,
+      "text": "const block_q2_Kx8 * b_ptr = b_ptr_start + (x * b_nb);"
+    }
+  ],
+  "inference": "HOLD",
+  "main_helper_mutable_pointer_signatures": 4,
+  "official_history": {
+    "change": "unused changemask warning; not const signatures",
+    "const_correctness_fix_commit_verified": false,
+    "historic_issue": "https://github.com/ggml-org/llama.cpp/issues/12164",
+    "historic_issue_is_official_fix": false,
+    "latest_path_commit": "78d550b541a12eb473f1bca4cf9ac6920ebdb42b",
+    "latest_path_file_byte_identical_to_pin": true,
+    "parent": "4efd326e7107f3c6a84d23455ac620e7220079ec",
+    "reviewed_path_commits": 10,
+    "searches": [
+      {
+        "matches": 0,
+        "query": "is:pull-request repo:ggml-org/llama.cpp \"__avx_repeat_f32cx8_load\""
+      },
+      {
+        "matches": 0,
+        "query": "is:pull-request repo:ggml-org/llama.cpp const repack in:title"
+      }
+    ]
+  },
+  "offline_tests": {
+    "focused_038": 83,
+    "focused_seconds": 1.439,
+    "full_3_12_seconds": 14.261,
+    "full_3_13_seconds": 14.143,
+    "full_python_3_12_14": 818,
+    "full_python_3_13_5": 818,
+    "new_cases": 18,
+    "node_market_groups": 8,
+    "node_paper": 26,
+    "node_restore": 14,
+    "python_3_13_inherited_sqlite_warnings": 10,
+    "scope": "SYNTHETIC_SOURCE_TEXT_AND_HASH_CONTRACTS_NO_CXX_COMPILATION_OR_CPU_PROBE"
+  },
+  "orders": "NONE",
+  "owner_reported_build2": {
+    "OOM_or_watchdog_cause": "NO_SUPPORTING_EVIDENCE_NOT_PROVEN_ABSENT",
+    "build_bytes": 18791,
+    "build_exit": 2,
+    "build_seconds": 95.261,
+    "cgroup_empty": true,
+    "child_reaped": true,
+    "configure_bytes": 1571,
+    "configure_exit": 0,
+    "configure_seconds": 0.9006,
+    "consumed_attempts": 1,
+    "heartbeat_seconds": 16,
+    "heartbeats_unique": 4,
+    "host_STOP_requested": true,
+    "plan_sha256": "d7d479803651c99e352ce2336a1b3448cd7b007dad11989dc7983686f64d5c0c",
+    "provenance": "Issue71 owner comment; raw log and target not accessed",
+    "qualification_checks_true": 16,
+    "temporary_observer_stopped": true,
+    "total_seconds": 96.239,
+    "warning_cache_gates": "PASS"
+  },
+  "physical_hardware_uncertainty": "UNRESOLVED",
+  "pinned_commit": "0978a6e9022fb9bd6874b86154ee304e81929b9f",
+  "pinned_tree": "5e472b707005dec79feedd0942c3814fb88b9a6d",
+  "proposed_const_parameter_additions": 5,
+  "related_excerpts": [
+    {
+      "git_blob": "9282ca299b60a93ab60840fad2823bc6a47396ea",
+      "lines": [
+        {
+          "line": 435,
+          "text": "                        (sumi_l * scale_l + sumi_h * scale_h) * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * a_ptr[l].d;"
+        },
+        {
+          "line": 534,
+          "text": "                            sumf[m][j] += (sumi_l * scale_l + sumi_h * scale_h) * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) *"
+        },
+        {
+          "line": 629,
+          "text": "                    sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * a_ptr[l].d;"
+        },
+        {
+          "line": 636,
+          "text": "                                   GGML_CPU_FP16_TO_FP32(b_ptr[l].dmin[j]) * a_ptr[l].d;"
+        },
+        {
+          "line": 728,
+          "text": "                            sumf[m][j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * a_ptr[l].d[m];"
+        },
+        {
+          "line": 738,
+          "text": "                                              GGML_CPU_FP16_TO_FP32(b_ptr[l].dmin[j]) * a_ptr[l].d[m];"
+        },
+        {
+          "line": 791,
+          "text": "                    sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * GGML_CPU_FP16_TO_FP32(a_ptr[l].d);"
+        },
+        {
+          "line": 835,
+          "text": "                    sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * GGML_CPU_FP16_TO_FP32(a_ptr[l].d);"
+        },
+        {
+          "line": 879,
+          "text": "                    sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * GGML_CPU_FP16_TO_FP32(a_ptr[l].d);"
+        },
+        {
+          "line": 942,
+          "text": "                    sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * a_ptr[l].d;"
+        },
+        {
+          "line": 948,
+          "text": "                    sum_minf[j] += mins[j] * (a_ptr[l].bsums[sb * 2] + a_ptr[l].bsums[sb * 2 + 1]) * GGML_CPU_FP16_TO_FP32(b_ptr[l].dmin[j]) * a_ptr[l].d;"
+        },
+        {
+          "line": 1013,
+          "text": "                    sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * a_ptr[l].d;"
+        },
+        {
+          "line": 1019,
+          "text": "                    sum_minf[j] += mins[j] * (a_ptr[l].bsums[sb * 2] + a_ptr[l].bsums[sb * 2 + 1]) * GGML_CPU_FP16_TO_FP32(b_ptr[l].dmin[j]) * a_ptr[l].d;"
+        },
+        {
+          "line": 1152,
+          "text": "                    sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * GGML_CPU_FP16_TO_FP32(a_ptr[l].d);"
+        },
+        {
+          "line": 1190,
+          "text": "                    sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * GGML_CPU_FP16_TO_FP32(a_ptr[l].d);"
+        },
+        {
+          "line": 1228,
+          "text": "                    sumf[j] += sumi * GGML_CPU_E8M0_TO_FP32_HALF(b_ptr[l].e[j]) * GGML_CPU_FP16_TO_FP32(a_ptr[l].d);"
+        },
+        {
+          "line": 1266,
+          "text": "                    sumf[j] += sumi * GGML_CPU_E8M0_TO_FP32_HALF(b_ptr[l].e[j]) * GGML_CPU_FP16_TO_FP32(a_ptr[l].d);"
+        },
+        {
+          "line": 1311,
+          "text": "                    sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * GGML_CPU_FP16_TO_FP32(a_ptr[l].d);"
+        },
+        {
+          "line": 1358,
+          "text": "                    sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * GGML_CPU_FP16_TO_FP32(a_ptr[l].d);"
+        },
+        {
+          "line": 1398,
+          "text": "                GGML_CPU_FP16_TO_FP32(b_ptr[l].d[0]),"
+        },
+        {
+          "line": 1399,
+          "text": "                GGML_CPU_FP16_TO_FP32(b_ptr[l].d[1]),"
+        },
+        {
+          "line": 1400,
+          "text": "                GGML_CPU_FP16_TO_FP32(b_ptr[l].d[2]),"
+        },
+        {
+          "line": 1401,
+          "text": "                GGML_CPU_FP16_TO_FP32(b_ptr[l].d[3]),"
+        },
+        {
+          "line": 1406,
+          "text": "                const float d1 = GGML_CPU_FP16_TO_FP32(a_blk->d);"
+        },
+        {
+          "line": 1462,
+          "text": "                GGML_CPU_FP16_TO_FP32(b_ptr[l].d[0]),"
+        },
+        {
+          "line": 1463,
+          "text": "                GGML_CPU_FP16_TO_FP32(b_ptr[l].d[1]),"
+        },
+        {
+          "line": 1464,
+          "text": "                GGML_CPU_FP16_TO_FP32(b_ptr[l].d[2]),"
+        },
+        {
+          "line": 1465,
+          "text": "                GGML_CPU_FP16_TO_FP32(b_ptr[l].d[3]),"
+        },
+        {
+          "line": 1470,
+          "text": "                const float d1 = GGML_CPU_FP16_TO_FP32(a_blk->d);"
+        },
+        {
+          "line": 1533,
+          "text": "                    sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * GGML_CPU_FP16_TO_FP32(a_ptr[l].d);"
+        },
+        {
+          "line": 1585,
+          "text": "                    sum_minf[j] += min[j] * (a_ptr[l].bsums[sb * 2] + a_ptr[l].bsums[sb * 2 + 1]) * GGML_CPU_FP16_TO_FP32(b_ptr[l].dmin[j]) * a_ptr[l].d;"
+        },
+        {
+          "line": 1603,
+          "text": "                        sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * a_ptr[l].d;"
+        },
+        {
+          "line": 1644,
+          "text": "                    sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * GGML_CPU_FP16_TO_FP32(a_ptr[l].d);"
+        },
+        {
+          "line": 1683,
+          "text": "                    sumf[j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * GGML_CPU_FP16_TO_FP32(a_ptr[l].d);"
+        },
+        {
+          "line": 1827,
+          "text": "                                sumf[m][j] += sumi * GGML_CPU_FP16_TO_FP32(b_ptr[l].d[j]) * GGML_CPU_FP16_TO_FP32(a_ptr[l].d[m]);"
+        }
+      ],
+      "path": "ggml/src/ggml-cpu/repack.cpp"
+    },
+    {
+      "git_blob": "fc6715c39ce93fd012591de1ab652b27414ae887",
+      "lines": [],
+      "path": "ggml/src/ggml-cpu/repack.h"
+    },
+    {
+      "git_blob": "21cd6312a1bd8c095c4ddf8fd116199a558b5cde",
+      "lines": [
+        {
+          "line": 28,
+          "text": "#if defined(__AVX__) || defined(__AVX2__) || defined(__AVX512F__) || defined(__SSSE3__)"
+        },
+        {
+          "line": 41,
+          "text": "#if __AVX__ || __AVX2__ || __AVX512F__"
+        },
+        {
+          "line": 68,
+          "text": "#if defined(__AVX2__) || defined(__AVX512F__)"
+        },
+        {
+          "line": 106,
+          "text": "#if defined(__AVX512VNNI__) && defined(__AVX512VL__)"
+        },
+        {
+          "line": 123,
+          "text": "#if __AVXVNNIINT8__"
+        },
+        {
+          "line": 139,
+          "text": "#if __AVX512F__"
+        },
+        {
+          "line": 266,
+          "text": "    // GGML_CPU_FP16_TO_FP32 is faster than Intel F16C"
+        },
+        {
+          "line": 267,
+          "text": "    return _mm256_set_m128(_mm_set1_ps(GGML_CPU_FP16_TO_FP32(x1) * GGML_CPU_FP16_TO_FP32(y1)),"
+        },
+        {
+          "line": 268,
+          "text": "                           _mm_set1_ps(GGML_CPU_FP16_TO_FP32(x0) * GGML_CPU_FP16_TO_FP32(y0)));"
+        },
+        {
+          "line": 272,
+          "text": "    return _mm256_set_m128(_mm_set1_ps(GGML_CPU_E8M0_TO_FP32_HALF(x1) * GGML_CPU_FP16_TO_FP32(y1)),"
+        },
+        {
+          "line": 273,
+          "text": "                           _mm_set1_ps(GGML_CPU_E8M0_TO_FP32_HALF(x0) * GGML_CPU_FP16_TO_FP32(y0)));"
+        },
+        {
+          "line": 309,
+          "text": "#if defined(__AVX2__) || defined(__AVX__)"
+        },
+        {
+          "line": 354,
+          "text": "#if defined(__AVX2__)"
+        },
+        {
+          "line": 405,
+          "text": "#if defined(__AVX2__) || defined(__AVX__)"
+        },
+        {
+          "line": 450,
+          "text": "#if defined(__AVX2__)"
+        },
+        {
+          "line": 515,
+          "text": "#if __AVX__ || __AVX2__ || __AVX512F__"
+        },
+        {
+          "line": 569,
+          "text": "#if defined(__AVX2__)"
+        },
+        {
+          "line": 582,
+          "text": "        const float d0 = GGML_CPU_FP16_TO_FP32(x[ib].d);"
+        },
+        {
+          "line": 593,
+          "text": "            acc_block = _mm256_mul_ps(_mm256_set1_ps(GGML_CPU_FP16_TO_FP32(y_ptr[0].d)), _mm256_cvtepi32_ps(s32));"
+        },
+        {
+          "line": 601,
+          "text": "            acc_block = _mm256_fmadd_ps(_mm256_set1_ps(GGML_CPU_FP16_TO_FP32(y_ptr[K].d)), _mm256_cvtepi32_ps(s32), acc_block);"
+        },
+        {
+          "line": 614,
+          "text": "        const float d0 = GGML_CPU_FP16_TO_FP32(x[ib].d);"
+        },
+        {
+          "line": 632,
+          "text": "            acc_block = _mm256_mul_ps(_mm256_set1_ps(GGML_CPU_FP16_TO_FP32(y_ptr[0].d)), q);"
+        },
+        {
+          "line": 649,
+          "text": "            acc_block = _mm256_add_ps(acc_block, _mm256_mul_ps(_mm256_set1_ps(GGML_CPU_FP16_TO_FP32(y_ptr[(K)].d)), q));"
+        },
+        {
+          "line": 667,
+          "text": "        const __m128 d0 = _mm_set1_ps(GGML_CPU_FP16_TO_FP32(x[ib].d));"
+        },
+        {
+          "line": 683,
+          "text": "            (ACC) = _mm_add_ps((ACC), _mm_mul_ps(_mm_mul_ps(d0, _mm_set1_ps(GGML_CPU_FP16_TO_FP32(y_ptr[(Y_IDX)].d))), q)); \\"
+        },
+        {
+          "line": 701,
+          "text": "#if defined(__AVX2__)"
+        },
+        {
+          "line": 719,
+          "text": "    const float  dx = GGML_CPU_FP16_TO_FP32(x->d);"
+        },
+        {
+          "line": 720,
+          "text": "    const __m256 d0 = _mm256_set1_ps(dx * GGML_CPU_FP16_TO_FP32(y[0].d));"
+        },
+        {
+          "line": 721,
+          "text": "    const __m256 d1 = _mm256_set1_ps(dx * GGML_CPU_FP16_TO_FP32(y[1].d));"
+        },
+        {
+          "line": 735,
+          "text": "#if defined(__AVX2__)"
+        },
+        {
+          "line": 782,
+          "text": "#if defined(__AVX2__)"
+        },
+        {
+          "line": 789,
+          "text": "        const __m256 d = _mm256_set1_ps( GGML_CPU_FP16_TO_FP32(x[ib].d) * GGML_CPU_FP16_TO_FP32(y[ib].d) );"
+        },
+        {
+          "line": 850,
+          "text": "        const __m128 d_0_1 = _mm_set1_ps( GGML_CPU_FP16_TO_FP32(x[ib].d) * GGML_CPU_FP16_TO_FP32(y[ib].d) );"
+        },
+        {
+          "line": 868,
+          "text": "        const __m128 d_2_3 = _mm_set1_ps( GGML_CPU_FP16_TO_FP32(x[ib + 1].d) * GGML_CPU_FP16_TO_FP32(y[ib + 1].d) );"
+        },
+        {
+          "line": 917,
+          "text": "        sumf += sumi*GGML_CPU_FP16_TO_FP32(x[ib].d)*GGML_CPU_FP16_TO_FP32(y[ib].d);"
+        }
+      ],
+      "path": "ggml/src/ggml-cpu/arch/x86/quants.c"
+    },
+    {
+      "git_blob": "7b86e8ad9a79f54eb7358fe514d14ec28ab71adf",
+      "lines": [
+        {
+          "line": 44,
+          "text": "    #define GGML_CPU_FP16_TO_FP32(x) GGML_CPU_COMPUTE_FP16_TO_FP32(x)"
+        },
+        {
+          "line": 71,
+          "text": "    #define GGML_CPU_FP16_TO_FP32(x) GGML_CPU_COMPUTE_FP16_TO_FP32(x)"
+        },
+        {
+          "line": 114,
+          "text": "    #define GGML_CPU_FP16_TO_FP32(x) GGML_CPU_COMPUTE_FP16_TO_FP32(x)"
+        },
+        {
+          "line": 133,
+          "text": "#if defined(__AVX__) || defined(__AVX2__) || defined(__AVX512F__)"
+        },
+        {
+          "line": 140,
+          "text": "#if defined(__AVX__) || defined(__AVX2__) || defined(__AVX512F__) || defined(__ARM_NEON)"
+        },
+        {
+          "line": 149,
+          "text": "#if defined(__F16C__)"
+        },
+        {
+          "line": 152,
+          "text": "//#define GGML_CPU_FP16_TO_FP32(x) GGML_CPU_COMPUTE_FP16_TO_FP32(x)"
+        },
+        {
+          "line": 157,
+          "text": "#if defined(GGML_CPU_COMPUTE_FP16_TO_FP32) && !defined(GGML_CPU_FP16_TO_FP32) && !defined(__F16C__) // see: https://github.com/ggml-org/llama.cpp/issues/30342"
+        },
+        {
+          "line": 158,
+          "text": "#error \"a branch defined GGML_CPU_COMPUTE_FP16_TO_FP32 without selecting it as GGML_CPU_FP16_TO_FP32\""
+        },
+        {
+          "line": 165,
+          "text": "#if !defined(GGML_CPU_FP16_TO_FP32)"
+        },
+        {
+          "line": 172,
+          "text": "#define GGML_CPU_FP16_TO_FP32(x) ggml_lookup_fp16_to_fp32(x)"
+        },
+        {
+          "line": 514,
+          "text": "#if defined(__AVX512FP16__)"
+        },
+        {
+          "line": 663,
+          "text": "#if defined(__F16C__)"
+        },
+        {
+          "line": 672,
+          "text": "        tmp[i] = GGML_CPU_FP16_TO_FP32(x[i]);"
+        },
+        {
+          "line": 862,
+          "text": "    tmp[0] = GGML_CPU_FP16_TO_FP32(p[0]);"
+        },
+        {
+          "line": 863,
+          "text": "    tmp[1] = GGML_CPU_FP16_TO_FP32(p[1]);"
+        },
+        {
+          "line": 864,
+          "text": "    tmp[2] = GGML_CPU_FP16_TO_FP32(p[2]);"
+        },
+        {
+          "line": 865,
+          "text": "    tmp[3] = GGML_CPU_FP16_TO_FP32(p[3]);"
+        },
+        {
+          "line": 978,
+          "text": "    tmp[0] = GGML_CPU_FP16_TO_FP32(x[0]);"
+        },
+        {
+          "line": 979,
+          "text": "    tmp[1] = GGML_CPU_FP16_TO_FP32(x[1]);"
+        },
+        {
+          "line": 980,
+          "text": "    tmp[2] = GGML_CPU_FP16_TO_FP32(x[2]);"
+        },
+        {
+          "line": 981,
+          "text": "    tmp[3] = GGML_CPU_FP16_TO_FP32(x[3]);"
+        },
+        {
+          "line": 1267,
+          "text": "        tmp[i] = GGML_CPU_FP16_TO_FP32(x[i]);"
+        },
+        {
+          "line": 1351,
+          "text": "#if defined(__AVX512FP16__)"
+        }
+      ],
+      "path": "ggml/src/ggml-cpu/simd-mappings.h"
+    },
+    {
+      "git_blob": "1dbbe326d0fc6a5ce8a86d237cb94901340443af",
+      "lines": [
+        {
+          "line": 6,
+          "text": "typedef uint16_t ggml_half;"
+        },
+        {
+          "line": 7,
+          "text": "typedef uint32_t ggml_half2;"
+        },
+        {
+          "line": 16,
+          "text": "typedef uint16_t ggml_half;"
+        },
+        {
+          "line": 17,
+          "text": "typedef uint32_t ggml_half2;"
+        },
+        {
+          "line": 28,
+          "text": "typedef half  ggml_half;"
+        },
+        {
+          "line": 29,
+          "text": "typedef half2 ggml_half2;"
+        },
+        {
+          "line": 43,
+          "text": "typedef half  ggml_half;"
+        },
+        {
+          "line": 44,
+          "text": "typedef half2 ggml_half2;"
+        },
+        {
+          "line": 54,
+          "text": "typedef half  ggml_half;"
+        },
+        {
+          "line": 55,
+          "text": "typedef half2 ggml_half2;"
+        },
+        {
+          "line": 65,
+          "text": "typedef sycl::half  ggml_half;"
+        },
+        {
+          "line": 66,
+          "text": "typedef sycl::half2 ggml_half2;"
+        }
+      ],
+      "path": "ggml/src/ggml-common.h"
+    },
+    {
+      "git_blob": "3ed4181408fbc6d409a470e1a8ee9b4db379daea",
+      "lines": [
+        {
+          "line": 370,
+          "text": "    typedef uint16_t ggml_fp16_t;"
+        }
+      ],
+      "path": "ggml/include/ggml.h"
+    },
+    {
+      "git_blob": "81ff5d79fa98dbfeb9c149e58883d922fe001743",
+      "lines": [
+        {
+          "line": 46,
+          "text": "#if defined(__AMX_INT8__) && defined(__AVX512VNNI__)"
+        },
+        {
+          "line": 64,
+          "text": "#ifdef GGML_USE_CPU_REPACK"
+        },
+        {
+          "line": 644,
+          "text": "    #ifdef GGML_USE_CPU_REPACK"
+        }
+      ],
+      "path": "ggml/src/ggml-cpu/ggml-cpu.cpp"
+    }
+  ],
+  "repin": "HOLD_NOT_PERFORMED",
+  "runtime_patch_application": "NOT_IMPLEMENTED_NOT_AUTHORIZED",
+  "runtime_source_manifest_binding": "PRISTINE_PIN_UNCHANGED",
+  "source_candidate": {
+    "after_git_blob": "56204f6b823cdb1a4e109af6d05f3e811dfebab7",
+    "after_sha256": "560e9ab354e5f4f64672fa2ec31bc29d1817fd3c4e566bd408fd51d44000a92e",
+    "before_git_blob": "af1cebad131d17118c26634faccb9a6e0c08a6f9",
+    "before_sha256": "c69735f83caf854172cac78eed2cbc022ef81c077e5f6aca55a49d3404a02331",
+    "excerpt_after_sha256": "236dc98cec7f0748d67d446bbde8d9207e3c6bf8341da7b584cae30540723be6",
+    "excerpt_before_sha256": "cefa8c99ebfe6f4b3bde6747f485436619795641b7bb6ea8af9ae1be57676e8b",
+    "excerpt_lines": [
+      1,
+      109
+    ],
+    "patch_sha256": "686f850d6e3523330dc0bff7c3eb71af80e4b0ba9f58abba618a5d847924c609",
+    "path": "ggml/src/ggml-cpu/arch/x86/repack.cpp",
+    "provenance": "Local review-only const-parameter proposal; historical issue 12164 is not an official fix commit; no cherry-pick claim",
+    "replacements": [
+      [
+        "ggml_fp16_t *x, ggml_fp16_t *y",
+        "const ggml_fp16_t *x, const ggml_fp16_t *y"
+      ],
+      [
+        "__avx_f32cx8_load(ggml_fp16_t *x)",
+        "__avx_f32cx8_load(const ggml_fp16_t *x)"
+      ],
+      [
+        "__avx_repeat_f32cx8_load(ggml_fp16_t *x)",
+        "__avx_repeat_f32cx8_load(const ggml_fp16_t *x)"
+      ],
+      [
+        "__avx_rearranged_f32cx8_load(ggml_fp16_t *x,",
+        "__avx_rearranged_f32cx8_load(const ggml_fp16_t *x,"
+      ]
+    ],
+    "status": "REVIEW_ONLY_NOT_APPLIED_TRUST_BOUNDARY_CHANGE_HOLD",
+    "upstream_commit": "0978a6e9022fb9bd6874b86154ee304e81929b9f",
+    "upstream_fix_verified": false,
+    "upstream_tree": "5e472b707005dec79feedd0942c3814fb88b9a6d"
+  },
+  "sources": [
+    {
+      "git_blob": "af1cebad131d17118c26634faccb9a6e0c08a6f9",
+      "path": "ggml/src/ggml-cpu/arch/x86/repack.cpp",
+      "size": 665038
+    },
+    {
+      "git_blob": "9282ca299b60a93ab60840fad2823bc6a47396ea",
+      "path": "ggml/src/ggml-cpu/repack.cpp",
+      "size": 213807
+    },
+    {
+      "git_blob": "fc6715c39ce93fd012591de1ab652b27414ae887",
+      "path": "ggml/src/ggml-cpu/repack.h",
+      "size": 21341
+    },
+    {
+      "git_blob": "21cd6312a1bd8c095c4ddf8fd116199a558b5cde",
+      "path": "ggml/src/ggml-cpu/arch/x86/quants.c",
+      "size": 200035
+    },
+    {
+      "git_blob": "7b86e8ad9a79f54eb7358fe514d14ec28ab71adf",
+      "path": "ggml/src/ggml-cpu/simd-mappings.h",
+      "size": 57718
+    },
+    {
+      "git_blob": "1dbbe326d0fc6a5ce8a86d237cb94901340443af",
+      "path": "ggml/src/ggml-common.h",
+      "size": 135161
+    },
+    {
+      "git_blob": "3ed4181408fbc6d409a470e1a8ee9b4db379daea",
+      "path": "ggml/include/ggml.h",
+      "size": 119365
+    },
+    {
+      "git_blob": "81ff5d79fa98dbfeb9c149e58883d922fe001743",
+      "path": "ggml/src/ggml-cpu/ggml-cpu.cpp",
+      "size": 25005
+    }
+  ],
+  "spending_ntd": 0,
+  "status": "HOLD_NO_PRODUCTION_SOURCE_OR_PROFILE_CHANGE",
+  "test_code_sha256": "1a61764f7f7623d7fa84abdde4a5e85157df9b49260dbc656ac6bf8c8a8d9702"
+}
