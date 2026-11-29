@@ -1,0 +1,131 @@
+{
+  "AEP_Gate_B": "HOLD",
+  "BUY_AUTHORIZATION": "NONE",
+  "actual_upstream_configure_build": "NOT_RUN",
+  "authoritative_sources": [
+    {
+      "role": "positive kernel-enabled feature semantics, absence ambiguity, libc guidance",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/Documentation/arch/x86/cpuinfo.rst#L30"
+    },
+    {
+      "role": "per-CPU onlining configures OSXSAVE and user xstate; failure clears XSAVE",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/arch/x86/kernel/fpu/xstate.c#L169"
+    },
+    {
+      "role": "AVX depends on XSAVE; FMA/AVX2 depend on AVX",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/arch/x86/kernel/cpu/cpuid-deps.c#L24"
+    },
+    {
+      "role": "CPUID supported feature bits; not XCR0",
+      "url": "https://learn.microsoft.com/en-us/cpp/intrinsics/cpuid-cpuidex?view=msvc-170"
+    }
+  ],
+  "authorization": "https://github.com/tazmanked-bot/boss-trader-lab/issues/71#issuecomment-7249077679",
+  "baseline": "df6ca79d21d395f54f256df1b29c0c1937db9b27",
+  "code_sha256": {
+    "research/controlled_build_037.py": "5596101a6ab4f110056ea61d1564c016b794d6c71bfda42c575b1573291d453d",
+    "research/portable_runtime_036.py": "e59526ed660a0a501bd4abea8fd4ef3ceb77fc4f23a56feb2454b92b5f97c63c",
+    "tests/test_f16c_profile_038.py": "08e2ee008ddade601cc8b61ad656ab5716efb99560ff35e0fba437562d60e49f"
+  },
+  "derived_patch_applied": false,
+  "execution_state_policy": {
+    "binding": [
+      "boot_id",
+      "kernel_release",
+      "online_cpus",
+      "eligible_cpus",
+      "cpus",
+      "policy",
+      "architecture"
+    ],
+    "coverage": "ALL_ONLINE_SUPERSET_OF_ELIGIBLE_AFFINITY",
+    "cpu_count_cap": 4096,
+    "cpuinfo_cap_bytes": 1048576,
+    "direct_guest_xcr0": "NOT_MEASURED",
+    "direct_host_xcr0": "NOT_MEASURED",
+    "direct_host_xcr0_required": false,
+    "guest_target_cpu1_and_fresh_all_cpu_check": "UNVERIFIED_PENDING_OWNER_CPU_CHECK",
+    "kernel_semantics": "positive trusted kernel usability abstraction, not universal feature detector or register measurement",
+    "name": "linux-guest-kernel-f16c-038-v1",
+    "new_native_probe": "NOT_IMPLEMENTED_NOT_RUN",
+    "periodic_guard_seconds": 1,
+    "production_input": "FRESH_PROCFS_SYSFS_AFFINITY_NO_IMPORTED_JSON",
+    "required": [
+      "avx",
+      "avx2",
+      "f16c",
+      "fma",
+      "xsave"
+    ]
+  },
+  "flag_changes": {
+    "GGML_F16C": {
+      "after": "ON",
+      "before": "OFF"
+    }
+  },
+  "genuine_inference": "HOLD",
+  "hardware_uncertainty": "UNRESOLVED",
+  "offline_tests": {
+    "actual_owner_target_executed_by_codex": false,
+    "focused_038": 104,
+    "focused_seconds": 3.278,
+    "full_3_12": 839,
+    "full_3_12_seconds": 14.632,
+    "full_3_13": 839,
+    "full_3_13_seconds": 15.011,
+    "inherited_python_3_13_sqlite_warnings": 10,
+    "new_cases": 21,
+    "node": [
+      26,
+      14,
+      8
+    ]
+  },
+  "owner_historical_guest": {
+    "native_execution": "UNVERIFIED",
+    "online_cpus": [
+      0,
+      1
+    ],
+    "repeat_sampling_is_whole_guest_proof": false,
+    "sampled_cpu_count": 1
+  },
+  "owner_historical_host": {
+    "leaf1": {
+      "eax": "00810f10",
+      "ebx": "01040800",
+      "ecx": "7ed8320b",
+      "edx": "178bfbff"
+    },
+    "leaf7": {
+      "eax": "00000000",
+      "ebx": "209c01a9",
+      "ecx": "00000000",
+      "edx": "00000000"
+    },
+    "leaf_d_0": {
+      "eax": "00000007",
+      "ebx": "00000340",
+      "ecx": "00000340",
+      "edx": "00000000"
+    },
+    "leaf_d_is_xcr0": false,
+    "provenance": "Latest Issue71 owner comment; not Codex measured"
+  },
+  "source_commit": "0978a6e9022fb9bd6874b86154ee304e81929b9f",
+  "source_review": {
+    "actual_new_compile_flag_capture": "NOT_RUN",
+    "expected_backend_flag": "-mf16c",
+    "native_numerical_equivalence": "UNVERIFIED",
+    "related_files": [
+      "ggml/src/ggml-cpu/simd-mappings.h",
+      "ggml/src/ggml-cpu/vec.h",
+      "ggml/src/ggml-cpu/arch/x86/quants.c"
+    ],
+    "repack_f16c_intrinsic_branch": "ggml/src/ggml-cpu/arch/x86/repack.cpp:27-105"
+  },
+  "source_tree": "5e472b707005dec79feedd0942c3814fb88b9a6d",
+  "spending_ntd": 0,
+  "status": "IMPLEMENTED_OFFLINE_OWNER_REVIEW_BUILD3_HOLD"
+}

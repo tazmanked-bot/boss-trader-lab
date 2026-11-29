@@ -179,7 +179,7 @@ class OneShotTests(unittest.TestCase):
             'last_collection_at':now,'healthy':True,'desktop_stable':True}))
         self.tools={'python':{'resolved':sys.executable}}
         self.plan={'job':str(self.root),'commands':[['synthetic-configure'],['synthetic-compiler']],
-                   'tools':self.tools,'config':{'cgroup_parent':str(self.root),
+                   'tools':self.tools,'cpu_compatibility':{'synthetic':True},'config':{'cgroup_parent':str(self.root),
                    'health_file':str(health),'recorder_id':'inert','collection_cadence_seconds':60},'system_libraries':{}}
         self.q={'qualified':True,'plan_sha256':r.digest(self.plan),'measured_at':now,'measured_monotonic':time.monotonic()}
         (self.root/'qualification.json').write_text(json.dumps(self.q))
@@ -195,6 +195,7 @@ class OneShotTests(unittest.TestCase):
             def kill(self):pass
             def empty(self):return True
         self.addCleanup(patch.stopall)
+        patch.object(r,'compatibility',return_value={'synthetic':True}).start()
         patch.object(b,'BuildCgroup',FakeGroup).start()
         patch.object(b,'revalidate',lambda plan:None).start()
         patch.object(b,'tools_inventory',return_value=self.tools).start()

@@ -25,7 +25,8 @@ class CmakeProfileTests(unittest.TestCase):
     def test_only_two_flags_removed_from_reviewed_parent(self):
         old=json.loads((FIXTURES/'parent_flags.json').read_text())
         self.assertEqual(set(old)-set(r.FLAGS),REMOVED)
-        self.assertEqual(r.FLAGS,{k:v for k,v in old.items() if k not in REMOVED})
+        expected={k:v for k,v in old.items() if k not in REMOVED};expected['GGML_F16C']='ON'  # authorized Hotfix3B
+        self.assertEqual(r.FLAGS,expected)
     def test_commands_and_target_preserve_profile_and_no_suppression(self):
         configure,build=b.commands()
         self.assertFalse(any(flag in arg for flag in REMOVED for arg in configure))

@@ -354,3 +354,11 @@ See [Hotfix 3 source/CPU alternatives and bounded offline regressions](BOSS-TRAD
 The second attempt passed configure but failed native CPU compilation. Production
 source/flags remain unchanged: F16C evidence and any derived-export trust change
 require separate review. The consumed Build2 job and stopped supervision remain preserved.
+
+
+## Hotfix 3B: F16C profile and fresh all-CPU guest validation
+
+See [Hotfix 3B evidence policy, implemented guards and owner CPU check](BOSS-TRADER-038-HOTFIX-3B.md).
+Only GGML_F16C changes in the fixed flag set. Source remains pristine; no const patch
+is applied. All online guest CPUs and current scope must pass new checks. Direct
+XCR0/native execution remain unmeasured, and Build3 requires separate approval.

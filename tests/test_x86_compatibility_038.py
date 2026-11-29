@@ -88,21 +88,21 @@ class SourceReviewTests(unittest.TestCase):
             self.assertEqual(EVIDENCE['capability'][key],'UNVERIFIED')
 
 class ProfileBindingTests(unittest.TestCase):
-    def test_original_cpu_profile_and_source_pin_are_unchanged(self):
-        expected={'GGML_NATIVE':'OFF','GGML_F16C':'OFF','GGML_AVX':'ON','GGML_AVX2':'ON','GGML_FMA':'ON',
+    def test_3b_reviewed_cpu_profile_preserves_source_pin(self):
+        expected={'GGML_NATIVE':'OFF','GGML_F16C':'ON','GGML_AVX':'ON','GGML_AVX2':'ON','GGML_FMA':'ON',
                   'GGML_SSE42':'OFF','GGML_BMI2':'OFF','GGML_AVX512':'OFF','GGML_CPU_ALL_VARIANTS':'OFF'}
         for k,v in expected.items():self.assertEqual(r.FLAGS[k],v)
         self.assertNotIn('GGML_CPU_REPACK',r.FLAGS) # upstream default remains; no ineffective toggle
         self.assertEqual((r.COMMIT,r.TREE),(META['upstream_commit'],META['upstream_tree']))
     def test_no_const_cast_permissive_or_native_workaround_in_recipe(self):
         args=' '.join(b.commands()[0])
-        for token in ('-fpermissive','const_cast','-march=native','-Wno','-mf16c','GGML_F16C=ON','GGML_CPU_REPACK=OFF'):
+        for token in ('-fpermissive','const_cast','-march=native','-Wno','GGML_AVX512=ON','GGML_CPU_REPACK=OFF'):
             self.assertNotIn(token,args)
     def test_feature_profile_changes_are_rejected_by_cache(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);(root/'build').mkdir();cache=root/'build/CMakeCache.txt'
             cache.write_text('\n'.join(k+':STRING='+v for k,v in r.FLAGS.items()));b.cache_check(root)
-            for key,value in (('GGML_F16C','ON'),('GGML_NATIVE','ON'),('GGML_AVX2','OFF'),('GGML_FMA','OFF')):
+            for key,value in (('GGML_F16C','OFF'),('GGML_NATIVE','ON'),('GGML_AVX2','OFF'),('GGML_FMA','OFF')):
                 cache.write_text('\n'.join(k+':STRING='+v for k,v in dict(r.FLAGS,**{key:value}).items()))
                 with self.subTest(key=key),self.assertRaisesRegex(ValueError,'CACHE_FLAG_MISMATCH'):b.cache_check(root)
     def test_modified_recipe_or_repin_refuses_before_spawn(self):
@@ -140,9 +140,9 @@ class ProfileBindingTests(unittest.TestCase):
                   'source':{'commit':r.COMMIT,'tree':r.TREE,'entries':[{'path':'helpers.txt','sha256':META['excerpt_before_sha256']}]},
                   'limits':b.LIMITS,'environment':b.ENVIRONMENT,'tools':{'synthetic':True},'config':config,
                   'host':{'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip(),'uid':os.getuid()},
-                  'toolchain_evidence_sha256':hashlib.sha256(b'{}').hexdigest(),'system_libraries':{}}
+                  'toolchain_evidence_sha256':hashlib.sha256(b'{}').hexdigest(),'system_libraries':{},'cpu_compatibility':{'synthetic':True}}
             with patch.object(b,'tools_inventory',return_value={'synthetic':True}),patch.object(b,'validate_system'),\
-                 patch.object(b,'budget_check'),patch.object(b,'health'):
+                 patch.object(b,'budget_check'),patch.object(b,'health'),patch.object(r,'compatibility',return_value={'synthetic':True}):
                 with self.assertRaisesRegex(ValueError,'EXPORTED_SOURCE_CHANGED'):b.revalidate(plan)
 
 if __name__=='__main__':unittest.main()

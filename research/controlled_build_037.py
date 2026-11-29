@@ -132,6 +132,8 @@ def tools_inventory():
     p.secure(WORKER);p.secure(Path(__file__))
     result['worker'] = {'path':str(WORKER), 'sha256':p.hash_file(WORKER)[0]}
     result['supervisor'] = {'path':str(Path(__file__)), 'sha256':p.hash_file(Path(__file__))[0]}
+    p.secure(Path(prep.__file__))
+    result['cpu_profile']={'path':str(Path(prep.__file__)),'sha256':p.hash_file(Path(prep.__file__))[0]}
     p.secure(Path(memory.__file__))
     result['memory_headroom']={'path':str(Path(memory.__file__)),'sha256':p.hash_file(Path(memory.__file__))[0]}
     p.secure(Path(recorder_observer.__file__))
@@ -152,7 +154,8 @@ def commands():
 
 def budget_check(plan):
     p.need(plan['limits'] == LIMITS, 'FIXED_REVIEWED_BUDGET_REQUIRED')
-    prep.compatibility()
+    cpu = prep.compatibility()
+    if 'cpu_compatibility' in plan:p.need(cpu == plan['cpu_compatibility'], 'CPU_PLAN_SCOPE_CHANGED')
     parent=plan['config']['cgroup_parent']
     p.need(type(parent) is str and parent.startswith('/'),'DELEGATED_CGROUP_REQUIRED')
     capacity=memory.snapshot(parent)
@@ -178,7 +181,7 @@ def prepare(config, *, apply=False):
     evidence = read_json(config['toolchain_evidence']); p.need(evidence.get('packages') and evidence.get('licenses') and evidence.get('review_ref'), 'TOOLCHAIN_REVIEW_REQUIRED')
     system = read_json(config['system_libraries']); validate_system(system)
     plan = {'version':'controlled-build-037-v1','base':BASE,'config':config,'job':str(job),
-            'source':manifest,'tools':tools,'toolchain_evidence_sha256':p.hash_file(Path(config['toolchain_evidence']))[0],
+            'source':manifest,'tools':tools,'cpu_compatibility':prep.compatibility(),'toolchain_evidence_sha256':p.hash_file(Path(config['toolchain_evidence']))[0],
             'system_libraries':system,'commands':commands(),'limits':LIMITS,'gates':GATES,
             'toolchain_evidence':evidence,'environment':ENVIRONMENT,
             'host':{'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip(),'uid':os.getuid(),
@@ -409,6 +412,7 @@ def supervise(argv, cwd, *, wall, cpu, cap, check=lambda:None, group=None, log=N
 def revalidate(plan):
     p.need(plan['version']=='controlled-build-037-v1' and plan['base']==BASE and plan['commands']==commands()
            and plan['source']['commit']==prep.COMMIT and plan['source']['tree']==prep.TREE, 'PLAN_SCOPE')
+    p.need(plan.get('cpu_compatibility') == prep.compatibility(), 'CPU_PLAN_SCOPE_CHANGED')
     p.need(plan['limits']==LIMITS and plan['environment']==ENVIRONMENT, 'FIXED_REVIEWED_BUDGET_REQUIRED')
     p.need(plan['tools']==tools_inventory(), 'TOOLCHAIN_CHANGED')
     p.need(plan['host']['boot_id']==Path('/proc/sys/kernel/random/boot_id').read_text().strip()
@@ -568,7 +572,12 @@ def _execute(plan, approval):
         try:
             with BuildCgroup(plan['config']['cgroup_parent']) as group:
                 new_json(job/'attempt.json',{'approval':approval,'started_at':int(time.time())})
+                last_cpu_check = [float('-inf')]
                 def guard():
+                    now = time.monotonic()
+                    if now-last_cpu_check[0] >= 1:
+                        p.need(plan.get('cpu_compatibility') == prep.compatibility(), 'CPU_PLAN_SCOPE_CHANGED')
+                        last_cpu_check[0] = now
                     p.need(not (job/'STOP').exists(),'OWNER_STOP');state=health(plan)
                     if 'host_supervision' in plan['config']:
                         p.need(state['host_supervision']['binding']==approval['host_supervision_binding'],'HOST_BUILD_SESSION_CHANGED')
@@ -582,7 +591,10 @@ def _execute(plan, approval):
                         log=job/'evidence'/('configure.log' if index==0 else 'build.log'),launch=plan['tools']['python']['resolved'])
                     result['steps'].append(receipt);warnings_check(raw)
                     if index==0:cache_check(job)
-                guard();result['artifacts']=stage(plan);guard();result['operation']='LOCAL_BUILD_PASS_INFERENCE_HOLD'
+                last_cpu_check[0]=float('-inf');guard()
+                result['artifacts']=stage(plan)
+                last_cpu_check[0]=float('-inf');guard()
+                result['operation']='LOCAL_BUILD_PASS_INFERENCE_HOLD'
         except (OSError,Refused,ValueError) as exc:
             result['operation']='BUILD_FAILED';result['blocker']=str(exc)
             if hasattr(exc,'receipt'):result['failure_process']=exc.receipt
@@ -617,6 +629,7 @@ def stage(plan):
 
 def verify_runtime(root,system):
     """Separate explicit reviewed system mounts from $ORIGIN private closure."""
+    cpu=prep.compatibility()
     root=p.secure(Path(root));trusted=validate_system(system);local={};aliases={}
     for path in sorted(root.rglob('*')):
         if path.is_symlink():
@@ -644,7 +657,7 @@ def verify_runtime(root,system):
         if meta['interpreter']:
             loader=Path(meta['interpreter']).resolve();p.need(any(str(loader)==e['path'] for e in trusted.values()),'INTERPRETER_NOT_EXPLICIT')
     p.need(local['bin/llama-cli']['interpreter'],'DYNAMIC_INTERPRETER_REQUIRED')
-    return {'local':local,'aliases':aliases,'explicit_system_mounts':list(trusted.values()),
+    return {'cpu_compatibility':cpu,'local':local,'aliases':aliases,'explicit_system_mounts':list(trusted.values()),
             'provenance':'LOCAL_BUILD_ATTESTATION_NOT_REPRODUCIBLE_OR_UPSTREAM',
             'runtime_system_mount_contract':runtime_mounts(system,local['bin/llama-cli']['interpreter']),
             'runtime_execution':'HOLD','model_publisher_evidence':'UNVERIFIED','gates':GATES}

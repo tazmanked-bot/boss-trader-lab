@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import platform
+import re
 import selectors
 import shutil
 import signal
@@ -45,7 +46,7 @@ FLAGS = {
     'LLAMA_BUILD_BORINGSSL': 'OFF', 'LLAMA_BUILD_LIBRESSL': 'OFF',
     'LLAMA_USE_SYSTEM_GGML': 'OFF', 'LLAMA_TOOLS_INSTALL': 'OFF', 'LLAMA_TESTS_INSTALL': 'OFF',
     'GGML_NATIVE': 'OFF', 'GGML_CPU': 'ON', 'GGML_AVX': 'ON', 'GGML_AVX2': 'ON',
-    'GGML_FMA': 'ON', 'GGML_SSE42': 'OFF', 'GGML_F16C': 'OFF', 'GGML_BMI2': 'OFF',
+    'GGML_FMA': 'ON', 'GGML_SSE42': 'OFF', 'GGML_F16C': 'ON', 'GGML_BMI2': 'OFF',
     'GGML_AVX512': 'OFF', 'GGML_AVX512_VBMI': 'OFF', 'GGML_AVX512_VNNI': 'OFF',
     'GGML_AVX512_BF16': 'OFF', 'GGML_AVX_VNNI': 'OFF', 'GGML_AMX_TILE': 'OFF',
     'GGML_AMX_INT8': 'OFF', 'GGML_AMX_BF16': 'OFF',
@@ -138,14 +139,52 @@ def resources(build_cgroup=None):
     return snapshot(build_cgroup)['available_bytes']
 
 
+CPU_REQUIRED = frozenset({'avx', 'avx2', 'fma', 'f16c', 'xsave'})
+
+
+def cpu_ids(text):
+    p.need(type(text) is str and len(text) <= 65536 and bool(re.fullmatch(r'[0-9]+(?:-[0-9]+)?(?:,[0-9]+(?:-[0-9]+)?)*', text.strip())), 'CPU_LIST_INVALID')
+    result = set()
+    for part in text.strip().split(','):
+        ends = [int(x) for x in part.split('-')]; first, last = ends[0], ends[-1]
+        p.need(0 <= first <= last <= 65535 and last-first < 4096, 'CPU_LIST_LIMIT')
+        values = set(range(first, last+1)); p.need(not result & values, 'CPU_LIST_DUPLICATE')
+        result.update(values); p.need(len(result) <= 4096, 'CPU_LIST_LIMIT')
+    return result
+
+
+def cpu_features(text, online, eligible):
+    """Positive Linux kernel exposure, not CPUID/XGETBV or native execution proof."""
+    p.need(type(text) is str and len(text.encode()) <= 1024**2, 'CPUINFO_LIMIT')
+    p.need(online and eligible and eligible <= online, 'CPU_SCOPE_INVALID')
+    records = {}
+    for block in text.strip().split('\n\n'):
+        fields = {}
+        for line in block.splitlines():
+            if ':' not in line: continue
+            key, value = (x.strip() for x in line.split(':', 1))
+            p.need(key not in fields, 'CPUINFO_DUPLICATE_FIELD'); fields[key] = value
+        p.need('processor' in fields and re.fullmatch(r'[0-9]+',fields['processor']), 'CPUINFO_PROCESSOR_REQUIRED')
+        number = int(fields['processor']); p.need(number not in records, 'CPUINFO_DUPLICATE_PROCESSOR')
+        p.need('flags' in fields and CPU_REQUIRED <= set(fields['flags'].split()), 'F16C_GUEST_USABLE_FEATURES_HOLD')
+        records[number] = sorted(CPU_REQUIRED)
+    # Check all online CPUs, a conservative superset of the scheduler-eligible CPUs.
+    p.need(set(records) == online, 'CPUINFO_ONLINE_MISMATCH')
+    return [{'cpu': cpu, 'required_features': records[cpu]} for cpu in sorted(records)]
+
+
 def compatibility():
     p.need(platform.system() == 'Linux' and platform.machine() == 'x86_64', 'LINUX_X86_64_REQUIRED')
-    processors = []
-    for line in Path('/proc/cpuinfo').read_text().splitlines():
-        if line.startswith('flags') and ':' in line: processors.append(set(line.split(':', 1)[1].split()))
-    p.need(processors and all({'avx', 'avx2', 'fma'} <= flags for flags in processors), 'AVX2_FMA_COMPATIBILITY_HOLD')
-    return {'architecture': 'x86_64', 'kernel_flags_all_visible_cpus': ['avx', 'avx2', 'fma'],
-            'real_instruction_execution': 'NOT_TESTED'}
+    topology = Path('/sys/devices/system/cpu/online')
+    first = cpu_ids(topology.read_text()); eligible = set(os.sched_getaffinity(0))
+    with Path('/proc/cpuinfo').open() as source: text = source.read(1024**2+1)
+    records = cpu_features(text, first, eligible)
+    p.need(first == cpu_ids(topology.read_text()) and eligible == set(os.sched_getaffinity(0)), 'CPU_SCOPE_CHANGED_DURING_MEASUREMENT')
+    return {'policy': 'linux-guest-kernel-f16c-038-v1', 'architecture': 'x86_64',
+            'boot_id': Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
+            'kernel_release': platform.release(), 'online_cpus': sorted(first), 'eligible_cpus': sorted(eligible),
+            'cpus': records, 'execution_state_evidence': 'LINUX_KERNEL_ENABLED_FEATURES',
+            'direct_xcr0_measurement': 'NOT_PERFORMED', 'real_instruction_execution': 'NOT_TESTED'}
 
 
 def recipe(root):
@@ -275,6 +314,7 @@ def inventory(root, manifest):
     for key in ('compiler', 'cmake', 'build_flags', 'environment', 'commands', 'dependencies', 'license_evidence', 'build_record'):
         p.need(manifest.get(key), 'PROVENANCE_FIELD_REQUIRED:'+key)
     p.need(manifest['build_flags'] == FLAGS, 'BUILD_FLAGS_MISMATCH')
+    cpu = compatibility()
     entries = manifest.get('entries', []); p.need(1 <= len(entries) <= 128, 'ARTIFACT_COUNT')
     names = {}; result = {}; aliases = {}; listing = set()
     for e in entries:
@@ -314,7 +354,7 @@ def inventory(root, manifest):
             interpreter = meta['interpreter']; p.need(interpreter.startswith('/'), 'INTERPRETER_PATH')
             p.need(interpreter.lstrip('/') in listing, 'INTERPRETER_NOT_INVENTORIED')
     p.need('bin/llama-cli' in result and result['bin/llama-cli']['interpreter'], 'DYNAMIC_CLI_INTERPRETER_REQUIRED')
-    return {'operation': 'PASSIVE_ARTIFACT_CHECK', 'artifacts': result, 'symlink_chains': aliases,
+    return {'cpu_compatibility': cpu, 'operation': 'PASSIVE_ARTIFACT_CHECK', 'artifacts': result, 'symlink_chains': aliases,
             'attestation': 'LOCAL_BUILD_ATTESTATION_NOT_INDEPENDENT', 'manifest_sha256': digest(manifest),
             'build_inputs_sha256': digest({k: v for k, v in manifest.items() if k != 'entries'}),
             'provisioner_035': 'HOLD_INDEPENDENT_EXPECTATIONS_AND_MODEL_REQUIRED', 'gates': GATES}
@@ -356,10 +396,11 @@ def main(argv=None):
     comp = sub.add_parser('compare'); comp.add_argument('first'); comp.add_argument('second')
     ho = sub.add_parser('handoff'); ho.add_argument('--stage', required=True); ho.add_argument('--manifest', required=True)
     ho.add_argument('--destination', required=True); ho.add_argument('--protected', action='append', required=True)
-    sub.add_parser('build'); sub.add_parser('status')
+    sub.add_parser('build'); sub.add_parser('status'); sub.add_parser('cpu-check')
     args = parser.parse_args(argv)
     try:
-        if args.action == 'prepare': result = prepare(args.source, args.destination, args.protected, apply=args.apply)
+        if args.action == 'cpu-check': result = {'operation':'CURRENT_GUEST_CPU_CHECK','cpu_compatibility':compatibility(),'gates':GATES}
+        elif args.action == 'prepare': result = prepare(args.source, args.destination, args.protected, apply=args.apply)
         elif args.action == 'rollback': result = rollback(args.destination, args.receipt_sha256, apply=args.apply)
         elif args.action == 'verify': result = inventory(args.stage, json.loads(Path(args.manifest).read_text()))
         elif args.action == 'handoff': result = handoff(args.stage, json.loads(Path(args.manifest).read_text()), args.destination, args.protected)
